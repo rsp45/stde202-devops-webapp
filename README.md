@@ -1,4 +1,4 @@
-# STDE202 DevOps Web Application
+# STDE202 Production Web Deployment
 
 Production-style Flask deployment for the DevOps 1 (STDE202) end-term project.
 
