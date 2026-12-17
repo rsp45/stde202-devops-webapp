@@ -1395,3 +1395,55 @@ rudra@127.0.0.1: Permission denied (publickey).
 2026-12-17T17:59:48+00:00 PASS password-only SSH rejected
 2026-12-17T17:59:48+00:00 NOTE TCP/443 is allowed by UFW; a TLS listener requires a certificate and separate Nginx TLS configuration
 2026-12-17T17:59:48+00:00 Verification complete
+
+== Final report export and artifact checks ==
+2026-12-17T18:05:22+00:00 Generating report PDF and DOCX
+WARNING: Ignored `gap: min(4vw, 1.5em)` at 4:32, unknown property.
+WARNING: Ignored `overflow-x: auto` at 5:28, unknown property.
+Title:           DevOps 1 (STDE202) End-Term Project Report
+Creator:         pandoc
+Producer:        WeasyPrint 61.1
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           5
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       34022 bytes
+Optimized:       no
+PDF version:     1.7
+2026-12-17T18:05:30+00:00 PASS report export: PDF has 5 pages; PDF and DOCX are ready
+docs/STDE202_DevOps_Report.pdf:  PDF document, version 1.7
+docs/STDE202_DevOps_Report.docx: Microsoft Word 2007+
+Archive:  docs/STDE202_DevOps_Report.docx
+    testing: [Content_Types].xml      OK
+    testing: _rels/.rels              OK
+    testing: word/document.xml        OK
+    testing: word/_rels/document.xml.rels   OK
+    testing: word/_rels/footnotes.xml.rels   OK
+    testing: word/numbering.xml       OK
+    testing: word/styles.xml          OK
+    testing: word/footnotes.xml       OK
+    testing: word/comments.xml        OK
+    testing: docProps/core.xml        OK
+    testing: docProps/app.xml         OK
+    testing: docProps/custom.xml      OK
+    testing: word/theme/theme1.xml    OK
+    testing: word/fontTable.xml       OK
+    testing: word/settings.xml        OK
+    testing: word/webSettings.xml     OK
+No errors detected in compressed data of docs/STDE202_DevOps_Report.docx.
+-rw-r--r-- 1 rudra rudra 17K Dec 17 18:05 docs/STDE202_DevOps_Report.docx
+-rw-r--r-- 1 rudra rudra 34K Dec 17 18:05 docs/STDE202_DevOps_Report.pdf
+
+== Installed monitor config check ==
+2026-12-17T18:06:37+00:00 PASS monitor dependencies and configuration; dry-run only
+
+== Installed monitor live run ==
+2026-12-17T18:06:38+00:00 INFO cpu=0% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
+2026-12-17T18:06:39+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
