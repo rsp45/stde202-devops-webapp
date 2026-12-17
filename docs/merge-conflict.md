@@ -1,20 +1,26 @@
 # Merge Conflict Exercise
 
-A deliberate README conflict was created after the initial deployment commit. A documentation feature branch changed the project introduction, while a temporary parallel branch changed that same line independently. Merging the parallel branch into the feature branch produced Git's `<<<<<<<`, `=======`, and `>>>>>>>` markers. The feature version was resolved to preserve the deployment purpose and the documentation links; all markers were removed and the result was committed.
+A real same-line conflict was created after the initial deployment commit. Branch `docs/readme-resolution` changed the README heading to `STDE202 Production Web Deployment`; independent branch `docs/readme-parallel` changed that same line to `STDE202 Secure App Delivery`. Merging the parallel branch into the resolution branch stopped with a content conflict.
 
-## Workflow
+The conflicting hunk was:
 
-```bash
-git switch -c docs/readme-update
-git switch -c docs/readme-parallel main
-git switch docs/readme-update
-# Commit a README edit on docs/readme-update
-# Commit a different edit to that same line on docs/readme-parallel
-git merge docs/readme-parallel
-# Resolve README.md, remove markers, then:
-git add README.md
-git commit -m "Resolve README merge conflict"
-git log --oneline --graph --decorate -n 10
+| Marker | Meaning in this conflict |
+|---|---|
+| `<<<<<<< HEAD` | Start of the current branch version |
+| `# STDE202 Production Web Deployment` | Current branch content |
+| `=======` | Separates the competing versions |
+| `# STDE202 Secure App Delivery` | Incoming branch content |
+| `>>>>>>> docs/readme-parallel` | End of the incoming branch version |
+
+The resolution retained the canonical `# STDE202 DevOps Web Application` heading and existing documentation text, then committed the resolved merge. The merge graph captured from Git was:
+
+```text
+*   ff9b3a9 Resolve README merge conflict
+|\
+| * 3e2b9cc Update README project heading
+* | 3f9963d Refine README deployment heading
+|/
+* cd9c50f Build secure Flask deployment project
 ```
 
-The actual branch, merge, resolution, and graph output are recorded in `command-outputs.log`. The conflict demonstration branch was temporary; the resolved feature branch was integrated through the GitHub pull request. No conflict markers remain in the final tracked files.
+`docs/readme-resolution` is the feature branch intended for pull-request integration. `docs/readme-parallel` was a local-only exercise branch. The raw merge output, conflict markers, and graph are preserved in `command-outputs.log`. The final `README.md` has no unresolved markers.
