@@ -1173,3 +1173,26 @@ Production-style Flask deployment for the DevOps 1 (STDE202) end-term project.
 - Ubuntu 24.04 LTS, systemd, Nginx, Gunicorn, and UFW
 - Flask serves `/` and `/health`; Gunicorn binds to the configured loopback address
 ## docs/readme-resolution
+
+== Pull request review state ==
+{"baseRefName":"main","headRefName":"docs/readme-resolution","isDraft":false,"mergeable":"MERGEABLE","number":1,"state":"OPEN","title":"Document deployment and conflict resolution","url":"https://github.com/rsp45/stde202-devops-webapp/pull/1"}
+== Pull request checks ==
+no checks reported on the 'docs/readme-resolution' branch
+Checks command returned 1 (no required checks may be configured)
+== Pull request file summary ==
+{"additions":58,"changedFiles":2,"deletions":14}
+
+== Git workflow state before PR merge ==
+* e5c1f6a (HEAD -> docs/readme-resolution, origin/docs/readme-resolution) Document README conflict resolution
+*   ff9b3a9 Resolve README merge conflict
+|\  
+| * 3e2b9cc (docs/readme-parallel) Update README project heading
+* | 3f9963d Refine README deployment heading
+|/  
+* cd9c50f (origin/main, main) Build secure Flask deployment project
+## docs/readme-resolution...origin/docs/readme-resolution
+ M docs/command-outputs.log
+ M docs/report.md
+{"baseRefName":"main","headRefName":"docs/readme-resolution","mergeable":"MERGEABLE","number":1,"state":"OPEN","title":"Document deployment and conflict resolution","url":"https://github.com/rsp45/stde202-devops-webapp/pull/1"}
+== PR checks ==
+no checks reported on the 'docs/readme-resolution' branch

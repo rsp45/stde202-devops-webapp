@@ -93,9 +93,9 @@ Starting the unit restored the Gunicorn process. An immediate curl raced applica
 
 ## 9. Git workflow and merge-conflict exercise
 
-The source and deployment artifacts are maintained in Git with a remote at the supplied GitHub repository. A feature branch and pull request are used for integration, with the resolved output and repository history recorded in `command-outputs.log` and `merge-conflict.md`.
+The initial deployment was committed to `main` (`cd9c50f`) and pushed to the supplied GitHub repository. The README conflict was reproduced on `docs/readme-resolution` and local-only `docs/readme-parallel`; the resolved documentation was sent as pull request [#1](https://github.com/rsp45/stde202-devops-webapp/pull/1), titled “Document deployment and conflict resolution”. GitHub reported the PR as `MERGEABLE`. The repository has no configured CI checks, so the live deployment and `scripts/verify.sh` results served as validation. The PR was integrated with a squash merge after reviewing its two-file documentation-only diff. The actual PR state and output transcript are recorded in `command-outputs.log`.
 
-A deliberate merge conflict was created by editing the same README line independently on two temporary branches. Git reported the standard conflict markers. The resolution retained the useful deployment instructions and project links, removed the markers, and was committed before integration. Temporary conflict branches were removed after preserving the evidence. No conflict markers remain in the final tracked files.
+The deliberate conflict edited the same README heading independently on both branches. Git reported the standard markers. The resolution retained the canonical project heading and documentation links, removed unresolved markers from `README.md`, and was committed before integration. The local-only conflict branch was removed after preserving the graph and output. No unresolved markers remain in `README.md`.
 
 ## 10. Conclusion
 
