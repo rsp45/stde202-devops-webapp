@@ -1196,3 +1196,202 @@ Checks command returned 1 (no required checks may be configured)
 {"baseRefName":"main","headRefName":"docs/readme-resolution","mergeable":"MERGEABLE","number":1,"state":"OPEN","title":"Document deployment and conflict resolution","url":"https://github.com/rsp45/stde202-devops-webapp/pull/1"}
 == PR checks ==
 no checks reported on the 'docs/readme-resolution' branch
+
+== Step 4: UFW HTTPS evidence ==
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+
+== ping -c 4 127.0.0.1 ==
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.103 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.076 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.076 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.072 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3118ms
+rtt min/avg/max/mdev = 0.072/0.081/0.103/0.012 ms
+
+== ping -c 4 172.25.156.42 ==
+PING 172.25.156.42 (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.352 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.068 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.086 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.076 ms
+
+--- 172.25.156.42 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3224ms
+rtt min/avg/max/mdev = 0.068/0.145/0.352/0.119 ms
+
+== ping -c 4 172.25.156.42.nip.io ==
+PING 172.25.156.42.nip.io (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.071 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.063 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.065 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.078 ms
+
+--- 172.25.156.42.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3113ms
+rtt min/avg/max/mdev = 0.063/0.069/0.078/0.005 ms
+
+== ping -c 4 127.0.0.1.nip.io ==
+PING 127.0.0.1.nip.io (127.0.0.1) 56(84) bytes of data.
+64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.052 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.080 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.072 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=4 ttl=64 time=0.038 ms
+
+--- 127.0.0.1.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3180ms
+rtt min/avg/max/mdev = 0.038/0.060/0.080/0.016 ms
+
+== dig 127.0.0.1.nip.io ==
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> 127.0.0.1.nip.io
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 43964
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;127.0.0.1.nip.io.		IN	A
+
+;; ANSWER SECTION:
+127.0.0.1.nip.io.	1978	IN	A	127.0.0.1
+
+;; Query time: 26 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Thu Dec 17 17:59:33 UTC 2026
+;; MSG SIZE  rcvd: 61
+
+
+== dig +short 172.25.156.42.nip.io ==
+172.25.156.42
+
+== ./scripts/verify.sh ==
+2026-12-17T17:59:33+00:00 PASS systemd webapp.service active
+2026-12-17T17:59:33+00:00 PASS systemd nginx.service active
+2026-12-17T17:59:34+00:00 PASS systemd ssh.service active
+2026-12-17T17:59:34+00:00 PASS systemd cron.service active
+2026-12-17T17:59:34+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T17:59:34+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-17T17:59:34+00:00 PASS HTTP 200 http://127.0.0.1:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T17:59:34+00:00 PASS HTTP 200 http://172.25.156.42:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T17:59:34+00:00 INFO ping 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.043 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.061 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.083 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.092 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3183ms
+rtt min/avg/max/mdev = 0.043/0.069/0.092/0.019 ms
+2026-12-17T17:59:38+00:00 INFO ping 172.25.156.42
+PING 172.25.156.42 (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.049 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.071 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.057 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.068 ms
+
+--- 172.25.156.42 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3120ms
+rtt min/avg/max/mdev = 0.049/0.061/0.071/0.008 ms
+2026-12-17T17:59:41+00:00 INFO ping 172.25.156.42.nip.io
+PING 172.25.156.42.nip.io (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.043 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.074 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.068 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.078 ms
+
+--- 172.25.156.42.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3211ms
+rtt min/avg/max/mdev = 0.043/0.065/0.078/0.013 ms
+2026-12-17T17:59:44+00:00 INFO ping 127.0.0.1.nip.io
+PING 127.0.0.1.nip.io (127.0.0.1) 56(84) bytes of data.
+64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.107 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.071 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.060 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=4 ttl=64 time=0.035 ms
+
+--- 127.0.0.1.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3170ms
+rtt min/avg/max/mdev = 0.035/0.068/0.107/0.025 ms
+2026-12-17T17:59:47+00:00 INFO dig 127.0.0.1.nip.io
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> 127.0.0.1.nip.io
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 12855
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;127.0.0.1.nip.io.		IN	A
+
+;; ANSWER SECTION:
+127.0.0.1.nip.io.	1950	IN	A	127.0.0.1
+
+;; Query time: 24 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Thu Dec 17 17:59:47 UTC 2026
+;; MSG SIZE  rcvd: 61
+
+2026-12-17T17:59:47+00:00 INFO dig +short 172.25.156.42.nip.io
+172.25.156.42
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=20170,fd=5),("gunicorn",pid=20169,fd=5),("gunicorn",pid=20122,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T17:59:47+00:00 PASS Nginx, loopback Gunicorn, and SSH listeners
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+2026-12-17T17:59:48+00:00 PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp
+2026-12-17T17:59:48+00:00 PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no
+2026-12-17T17:59:48+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T17:59:48+00:00 PASS password-only SSH rejected
+2026-12-17T17:59:48+00:00 NOTE TCP/443 is allowed by UFW; a TLS listener requires a certificate and separate Nginx TLS configuration
+2026-12-17T17:59:48+00:00 Verification complete

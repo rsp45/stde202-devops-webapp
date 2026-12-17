@@ -21,13 +21,29 @@ An environment discrepancy was found during preflight: `sudo -n true` returned â
 
 ## 3. Architecture and design decisions
 
-The request path is:
+### Request path across network layers
 
 ```text
-Client -> UFW -> Nginx -> Gunicorn on loopback -> Flask
+Browser
+  | DNS A lookup for 172.25.156.42.nip.io
+  v
+DNS resolver -> 172.25.156.42
+  | IPv4 packet, TCP destination port 80
+  v
+WSL virtual network interface -> UFW inbound policy
+  | allow 80/tcp
+  v
+Nginx :80 -> HTTP proxy over loopback 127.0.0.1:8000
+  v
+Gunicorn -> WSGI -> Flask /health
+  | JSON response returns over the same TCP connection
+  v
+Nginx -> WSL interface -> Browser
 ```
 
-The host firewall admits the configured SSH port and Nginx HTTP port, while default inbound traffic is denied and outbound traffic is allowed. Gunicorn listens only on `127.0.0.1:8000` in the deployed configuration. This prevents clients from bypassing Nginx and makes Nginx the sole web entry point. Nginx forwards the original host and client address headers to the application.
+For the tested hostname, `nip.io` returned an A record for `172.25.156.42`; the loopback test name resolved to `127.0.0.1`. DNS resolution occurs before the HTTP request. The client then opens a TCP connection to the WSL IPv4 address on port 80. The IPv4 packet reaches the WSL virtual interface, where UFW permits the configured HTTP port. Nginx handles the public HTTP connection and forwards the request to Gunicorn using TCP on loopback, so the application worker is not directly exposed to the network. Flask generates the response, which returns through Gunicorn, Nginx, the WSL interface, and the established TCP connection.
+
+The firewall permits SSH TCP/22, HTTP TCP/80, and HTTPS TCP/443, with default deny inbound and allow outbound. Gunicorn listens only on `127.0.0.1:8000`; Nginx remains the HTTP entry point. TCP/443 is allowed for HTTPS readiness, but no TLS listener or certificate is configured in this WSL exercise. Nginx forwards the original host and client address headers to the application.
 
 Flask exposes two routes. `/` returns the application name, version, environment, and a running message. `/health` returns a small JSON object with status `ok`; it is used by both the monitor and the deployment verifier. The app adds basic response headers and writes rotating logs to the configured application log path. The health endpoint does not expose sensitive configuration.
 
@@ -43,15 +59,15 @@ Configuration is externalized. The tracked `configs/.env.example` is a template;
 
 Before disabling password authentication, provisioning required `/home/rudra/.ssh/authorized_keys` to be non-empty and parseable. `sshd -t` validated the configuration, and `sshd -T` confirmed the effective `PasswordAuthentication` value was `no` before reload. After reload, the setup script verified `ssh -o BatchMode=yes rudra@127.0.0.1 whoami` returned `rudra`. The password-only probe with public-key authentication disabled failed with `Permission denied (publickey)`, as expected. Root SSH login is disabled and public-key authentication remains enabled.
 
-UFW was configured with default deny for incoming traffic and allow for outgoing traffic. Only SSH TCP/22 and Nginx TCP/80 are open in the deployed environment. Both IPv4 and IPv6 rule entries were present. The deployed app listener is loopback-only. The firewall check confirmed `iptables v1.8.10 (legacy)` before UFW activation; the legacy backend was left intact for WSL2 compatibility.
+UFW was configured with default deny for incoming traffic and allow for outgoing traffic. Its only allowed inbound ports are SSH TCP/22, HTTP TCP/80, and HTTPS TCP/443; matching IPv4 and IPv6 rules are present. The deployed app listener is loopback-only. TCP/443 is permitted by the firewall, but serving HTTPS would additionally require a TLS certificate and Nginx TLS listener, which are not configured here. The firewall check confirmed `iptables v1.8.10 (legacy)`; that backend was left intact for WSL2 compatibility.
 
-The verification used `dig +short` for `172.25.156.42.nip.io` and `127.0.0.1.nip.io`. The returned addresses matched `172.25.156.42` and `127.0.0.1` respectively. This confirmed both the WSL IP and loopback test names resolved as expected.
+The verifier confirmed `172.25.156.42.nip.io` resolves to `172.25.156.42` and `127.0.0.1.nip.io` resolves to `127.0.0.1`. Four-packet ICMP tests to loopback, the WSL address, and both names each received four replies with zero packet loss. The full `dig` and `ping` output is in `docs/command-outputs.log`.
 
 ## 6. Monitoring and operations
 
 The monitor reads the external environment file and monitor thresholds. It samples `/proc/stat` over the configured interval for CPU utilization, reads `MemAvailable` for memory utilization, measures root filesystem use, and calls the configured health URL with a timeout. It timestamps all records and emits warning messages when configured thresholds are reached or the health endpoint fails. A five-minute cron entry runs the monitor as `webapp`; the log is owned by that service account.
 
-`scripts/verify.sh` performs a root-level post-deployment smoke check because the live environment file is intentionally protected. It checks systemd activity for Gunicorn, Nginx, SSH, and cron; exercises `/` and `/health`; confirms the configured TCP listeners; reviews UFW policy; validates `sshd`; tests key login and password rejection; and resolves both DNS test names. It was run successfully after deployment and after the idempotence rerun.
+`scripts/verify.sh` performs a root-level post-deployment smoke check because the live environment file is intentionally protected. It checks systemd activity for Gunicorn, Nginx, SSH, and cron; verifies HTTP 200 from loopback and the WSL IP; confirms Nginx and loopback Gunicorn listeners; compares the complete UFW allow-list to SSH, HTTP, and HTTPS; validates effective `sshd` settings; tests key login and password rejection; and runs `ping -c 4` for loopback, the WSL IP, and both `nip.io` names. It also captures full and short DNS lookups. `scripts/monitor.sh --check` validates dependencies and configuration without sampling or writing a log; a normal run records timestamped metrics and health.
 
 ## 7. Test results
 
@@ -61,15 +77,28 @@ The monitor reads the external environment file and monitor thresholds. It sampl
 | `nginx -t` | Syntax OK; configuration test successful |
 | Gunicorn systemd service | Active; bound to `127.0.0.1:8000` |
 | Nginx, SSH, and cron | Active |
-| Root and health endpoints through Nginx | HTTP responses returned; `/health` status `ok` |
-| UFW | Active; default deny incoming; ports 22/tcp and 80/tcp allowed |
+| HTTP reachability | `/health` returned HTTP 200 via `127.0.0.1` and `172.25.156.42` |
+| UFW | Active; default deny incoming; only 22/tcp, 80/tcp, and 443/tcp allowed |
 | Effective SSH policy | Password authentication disabled; key login returned `rudra` |
 | Password-only SSH attempt | Rejected with `Permission denied (publickey)` |
-| `nip.io` DNS checks | WSL name resolved to `172.25.156.42`; loopback name to `127.0.0.1` |
-| Monitor normal run | CPU 0%, RAM 8%, disk 1%; health `ok` at time of sample |
+| `nip.io` DNS and ping checks | Both names resolved correctly; four pings per target had zero packet loss |
+| Monitor checks | `--check` passed; live CPU/RAM/disk sample and health check passed |
 | Provisioning rerun | Completed and subsequent smoke verification passed |
 
-Selected live output:
+Selected live ICMP results from `docs/command-outputs.log`:
+
+```text
+PING 127.0.0.1 (127.0.0.1)
+4 packets transmitted, 4 received, 0% packet loss, time 3183ms
+PING 172.25.156.42 (172.25.156.42)
+4 packets transmitted, 4 received, 0% packet loss, time 3120ms
+PING 172.25.156.42.nip.io (172.25.156.42)
+4 packets transmitted, 4 received, 0% packet loss, time 3211ms
+PING 127.0.0.1.nip.io (127.0.0.1)
+4 packets transmitted, 4 received, 0% packet loss, time 3170ms
+```
+
+Selected live verification output:
 
 ```text
 PASS systemd webapp.service active
@@ -77,8 +106,8 @@ PASS systemd nginx.service active
 PASS systemd ssh.service active
 PASS systemd cron.service active
 {"app":"STDE202 DevOps Web Application","status":"ok"}
-PASS UFW allows configured web and SSH ports
-PASS sshd syntax valid; password authentication disabled
+PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp
+PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no
 PASS SSH key login: rudra
 rudra@127.0.0.1: Permission denied (publickey).
 PASS password-only SSH rejected
