@@ -1,0 +1,1137 @@
+STDE202 DevOps end-term project command transcript
+Student: Rudra Patel (2024SEPVUGP0037)
+Environment: Ubuntu 24.04.5 LTS under WSL2
+Note: Exact terminal output is appended during deployment and verification.
+
+
+== Staged source validation ==
+scripts/setup.sh: line 5: syntax error near unexpected token `$'{\r''
+scripts/setup.sh: line 5: `on_error() {'
+
+== Staged source validation (LF normalized) ==
+PASS bash syntax
+PASS Python bytecode compilation
+== Files ==
+./app/app.py
+./app/__pycache__/app.cpython-312.pyc
+./app/__pycache__/wsgi.cpython-312.pyc
+./app/requirements.txt
+./app/wsgi.py
+./configs/app.conf
+./configs/.env.example
+./configs/monitor.conf
+./configs/nginx-webapp.conf
+./configs/sshd-hardening.conf
+./configs/webapp.service
+./docs/architecture.md
+./docs/command-outputs.log
+./docs/merge-conflict.md
+./docs/report.md
+./docs/troubleshooting.md
+./.gitignore
+./README.md
+./scripts/monitor.sh
+./scripts/setup.sh
+./scripts/verify.sh
+== Git status ==
+## No commits yet on main
+?? .gitignore
+?? README.md
+?? app/
+?? configs/
+?? docs/
+?? scripts/
+
+== Pre-provision SSH and network checks ==
+authorized_keys: 256 SHA256:oeXiyZsqIGGUJawPubY0v17D0OWne7R2PCD4Dbpi7VY rudra.patel@vijaybhoomi.edu.in (ED25519)
+sshd include files:
+total 8
+drwxr-xr-x 2 root root 4096 Oct  8 17:19 .
+drwxr-xr-x 4 root root 4096 Dec 17 16:17 ..
+effective sshd policy:
+port 22
+permitrootlogin without-password
+pubkeyauthentication yes
+passwordauthentication yes
+kbdinteractiveauthentication no
+key login:
+rudra
+systemd state:
+running
+iptables: iptables v1.8.10 (legacy)
+repository content count: 19
+
+== Revalidation ==
+PASS bash syntax
+PASS whitespace check
+## No commits yet on main
+?? .gitignore
+?? README.md
+?? app/
+?? configs/
+?? docs/
+?? scripts/
+
+== Run idempotent provisioning ==
+2026-12-17T16:58:51+00:00 Installing Ubuntu runtime and administration packages
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:5 http://packages.ros.org/ros2/ubuntu noble InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-pip is already the newest version (24.0+dfsg-1ubuntu1.3).
+openssh-server is already the newest version (1:9.6p1-3ubuntu13.20).
+ufw is already the newest version (0.36.2-6).
+cron is already the newest version (3.0pl1-184ubuntu2).
+cron set to manually installed.
+curl is already the newest version (8.5.0-2ubuntu10.16).
+curl set to manually installed.
+The following additional packages will be installed:
+  bind9-dnsutils bind9-host bind9-libs liblmdb0 libmaxminddb0
+  libpython3.12-dev libpython3.12-minimal libpython3.12-stdlib
+  libpython3.12t64 nginx-common python3-pip-whl python3-pkg-resources
+  python3-setuptools python3-setuptools-whl python3.12 python3.12-dev
+  python3.12-minimal python3.12-venv
+Suggested packages:
+  mmdb-bin fcgiwrap nginx-doc ssl-cert python-setuptools-doc python3.12-doc
+  binfmt-support
+The following NEW packages will be installed:
+  bind9-dnsutils bind9-host bind9-libs dnsutils liblmdb0 libmaxminddb0 nginx
+  nginx-common python3-pip-whl python3-setuptools-whl python3-venv
+  python3.12-venv
+The following packages will be upgraded:
+  libpython3.12-dev libpython3.12-minimal libpython3.12-stdlib
+  libpython3.12t64 python3-pkg-resources python3-setuptools python3.12
+  python3.12-dev python3.12-minimal
+9 upgraded, 12 newly installed, 0 to remove and 350 not upgraded.
+Need to get 19.5 MB of archives.
+After this operation, 8,850 kB of additional disk space will be used.
+Get:1 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-dev amd64 3.12.3-1ubuntu0.19 [498 kB]
+Get:2 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-dev amd64 3.12.3-1ubuntu0.19 [5,677 kB]
+Get:3 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12t64 amd64 3.12.3-1ubuntu0.19 [2,339 kB]
+Get:4 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12 amd64 3.12.3-1ubuntu0.19 [651 kB]
+Get:5 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-stdlib amd64 3.12.3-1ubuntu0.19 [2,073 kB]
+Get:6 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3.12-minimal amd64 3.12.3-1ubuntu0.19 [2,334 kB]
+Get:7 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 libpython3.12-minimal amd64 3.12.3-1ubuntu0.19 [845 kB]
+Get:8 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-setuptools all 68.1.2-2ubuntu1.3 [397 kB]
+Get:9 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 python3-pkg-resources all 68.1.2-2ubuntu1.3 [168 kB]
+Get:10 http://archive.ubuntu.com/ubuntu noble/main amd64 liblmdb0 amd64 0.9.31-1build1 [48.1 kB]
+Get:11 http://archive.ubuntu.com/ubuntu noble/main amd64 libmaxminddb0 amd64 1.9.1-1build1 [24.4 kB]
+Get:12 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bind9-libs amd64 1:9.18.39-0ubuntu0.24.04.9 [1,263 kB]
+Get:13 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bind9-host amd64 1:9.18.39-0ubuntu0.24.04.9 [50.5 kB]
+Get:14 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 bind9-dnsutils amd64 1:9.18.39-0ubuntu0.24.04.9 [156 kB]
+Get:15 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 dnsutils all 1:9.18.39-0ubuntu0.24.04.9 [3,684 B]
+Get:16 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 nginx-common all 1.24.0-2ubuntu7.23 [46.4 kB]
+Get:17 http://archive.ubuntu.com/ubuntu noble-updates/main amd64 nginx amd64 1.24.0-2ubuntu7.23 [526 kB]
+Get:18 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-pip-whl all 24.0+dfsg-1ubuntu1.3 [1,707 kB]
+Get:19 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-setuptools-whl all 68.1.2-2ubuntu1.3 [717 kB]
+Get:20 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3.12-venv amd64 3.12.3-1ubuntu0.19 [5,680 B]
+Get:21 http://archive.ubuntu.com/ubuntu noble-updates/universe amd64 python3-venv amd64 3.12.3-0ubuntu2.1 [1,032 B]
+Preconfiguring packages ...
+Fetched 19.5 MB in 4s (4,810 kB/s)
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 175310 files and directories currently installed.)
+Preparing to unpack .../00-python3.12-dev_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking python3.12-dev (3.12.3-1ubuntu0.19) over (3.12.3-1ubuntu0.18) ...
+Preparing to unpack .../01-libpython3.12-dev_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking libpython3.12-dev:amd64 (3.12.3-1ubuntu0.19) over (3.12.3-1ubuntu0.18) ...
+Preparing to unpack .../02-libpython3.12t64_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking libpython3.12t64:amd64 (3.12.3-1ubuntu0.19) over (3.12.3-1ubuntu0.18) ...
+Preparing to unpack .../03-python3.12_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking python3.12 (3.12.3-1ubuntu0.19) over (3.12.3-1ubuntu0.18) ...
+Preparing to unpack .../04-libpython3.12-stdlib_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.19) over (3.12.3-1ubuntu0.18) ...
+Preparing to unpack .../05-python3.12-minimal_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking python3.12-minimal (3.12.3-1ubuntu0.19) over (3.12.3-1ubuntu0.18) ...
+Preparing to unpack .../06-libpython3.12-minimal_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.19) over (3.12.3-1ubuntu0.18) ...
+Preparing to unpack .../07-python3-setuptools_68.1.2-2ubuntu1.3_all.deb ...
+Unpacking python3-setuptools (68.1.2-2ubuntu1.3) over (68.1.2-2ubuntu1.2) ...
+Preparing to unpack .../08-python3-pkg-resources_68.1.2-2ubuntu1.3_all.deb ...
+Unpacking python3-pkg-resources (68.1.2-2ubuntu1.3) over (68.1.2-2ubuntu1.2) ...
+Selecting previously unselected package liblmdb0:amd64.
+Preparing to unpack .../09-liblmdb0_0.9.31-1build1_amd64.deb ...
+Unpacking liblmdb0:amd64 (0.9.31-1build1) ...
+Selecting previously unselected package libmaxminddb0:amd64.
+Preparing to unpack .../10-libmaxminddb0_1.9.1-1build1_amd64.deb ...
+Unpacking libmaxminddb0:amd64 (1.9.1-1build1) ...
+Selecting previously unselected package bind9-libs:amd64.
+Preparing to unpack .../11-bind9-libs_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb ...
+Unpacking bind9-libs:amd64 (1:9.18.39-0ubuntu0.24.04.9) ...
+Selecting previously unselected package bind9-host.
+Preparing to unpack .../12-bind9-host_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb ...
+Unpacking bind9-host (1:9.18.39-0ubuntu0.24.04.9) ...
+Selecting previously unselected package bind9-dnsutils.
+Preparing to unpack .../13-bind9-dnsutils_1%3a9.18.39-0ubuntu0.24.04.9_amd64.deb ...
+Unpacking bind9-dnsutils (1:9.18.39-0ubuntu0.24.04.9) ...
+Selecting previously unselected package dnsutils.
+Preparing to unpack .../14-dnsutils_1%3a9.18.39-0ubuntu0.24.04.9_all.deb ...
+Unpacking dnsutils (1:9.18.39-0ubuntu0.24.04.9) ...
+Selecting previously unselected package nginx-common.
+Preparing to unpack .../15-nginx-common_1.24.0-2ubuntu7.23_all.deb ...
+Unpacking nginx-common (1.24.0-2ubuntu7.23) ...
+Selecting previously unselected package nginx.
+Preparing to unpack .../16-nginx_1.24.0-2ubuntu7.23_amd64.deb ...
+Unpacking nginx (1.24.0-2ubuntu7.23) ...
+Selecting previously unselected package python3-pip-whl.
+Preparing to unpack .../17-python3-pip-whl_24.0+dfsg-1ubuntu1.3_all.deb ...
+Unpacking python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack .../18-python3-setuptools-whl_68.1.2-2ubuntu1.3_all.deb ...
+Unpacking python3-setuptools-whl (68.1.2-2ubuntu1.3) ...
+Selecting previously unselected package python3.12-venv.
+Preparing to unpack .../19-python3.12-venv_3.12.3-1ubuntu0.19_amd64.deb ...
+Unpacking python3.12-venv (3.12.3-1ubuntu0.19) ...
+Selecting previously unselected package python3-venv.
+Preparing to unpack .../20-python3-venv_3.12.3-0ubuntu2.1_amd64.deb ...
+Unpacking python3-venv (3.12.3-0ubuntu2.1) ...
+Setting up python3-pkg-resources (68.1.2-2ubuntu1.3) ...
+Setting up liblmdb0:amd64 (0.9.31-1build1) ...
+Setting up python3-setuptools-whl (68.1.2-2ubuntu1.3) ...
+Setting up python3-setuptools (68.1.2-2ubuntu1.3) ...
+Setting up python3-pip-whl (24.0+dfsg-1ubuntu1.3) ...
+Setting up libmaxminddb0:amd64 (1.9.1-1build1) ...
+Setting up libpython3.12-minimal:amd64 (3.12.3-1ubuntu0.19) ...
+Setting up nginx-common (1.24.0-2ubuntu7.23) ...
+Created symlink /etc/systemd/system/multi-user.target.wants/nginx.service → /usr/lib/systemd/system/nginx.service.
+Setting up python3.12-minimal (3.12.3-1ubuntu0.19) ...
+Setting up libpython3.12-stdlib:amd64 (3.12.3-1ubuntu0.19) ...
+Setting up bind9-libs:amd64 (1:9.18.39-0ubuntu0.24.04.9) ...
+Setting up nginx (1.24.0-2ubuntu7.23) ...
+ * Upgrading binary nginx       [80G [74G[ OK ]
+Setting up python3.12 (3.12.3-1ubuntu0.19) ...
+Setting up libpython3.12t64:amd64 (3.12.3-1ubuntu0.19) ...
+Setting up bind9-host (1:9.18.39-0ubuntu0.24.04.9) ...
+Setting up python3.12-venv (3.12.3-1ubuntu0.19) ...
+Setting up libpython3.12-dev:amd64 (3.12.3-1ubuntu0.19) ...
+Setting up python3-venv (3.12.3-0ubuntu2.1) ...
+Setting up python3.12-dev (3.12.3-1ubuntu0.19) ...
+Setting up bind9-dnsutils (1:9.18.39-0ubuntu0.24.04.9) ...
+Setting up dnsutils (1:9.18.39-0ubuntu0.24.04.9) ...
+Processing triggers for libc-bin (2.39-0ubuntu8.13) ...
+Processing triggers for ufw (0.36.2-6) ...
+Processing triggers for systemd (255.4-1ubuntu8.18) ...
+Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-17T16:59:18+00:00 Provisioning from /home/rudra/stde202-devops
+Requirement already satisfied: pip in /opt/webapp/venv/lib/python3.12/site-packages (24.0)
+Collecting pip
+  Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 14.7 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 24.0
+    Uninstalling pip-24.0:
+      Successfully uninstalled pip-24.0
+Successfully installed pip-26.3.1
+Collecting Flask==3.1.2 (from -r /opt/webapp/app/requirements.txt (line 1))
+  Downloading flask-3.1.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting gunicorn==23.0.0 (from -r /opt/webapp/app/requirements.txt (line 2))
+  Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+Collecting python-dotenv==1.2.1 (from -r /opt/webapp/app/requirements.txt (line 3))
+  Downloading python_dotenv-1.2.1-py3-none-any.whl.metadata (25 kB)
+Collecting blinker>=1.9.0 (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1))
+  Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+Collecting click>=8.1.3 (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting itsdangerous>=2.2.0 (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1))
+  Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+Collecting jinja2>=3.1.2 (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1))
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting markupsafe>=2.1.1 (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1))
+  Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting werkzeug>=3.1.0 (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1))
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting packaging (from gunicorn==23.0.0->-r /opt/webapp/app/requirements.txt (line 2))
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Downloading flask-3.1.2-py3-none-any.whl (103 kB)
+Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+Downloading python_dotenv-1.2.1-py3-none-any.whl (21 kB)
+Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+Installing collected packages: python-dotenv, packaging, markupsafe, itsdangerous, click, blinker, werkzeug, jinja2, gunicorn, Flask
+
+Successfully installed Flask-3.1.2 blinker-1.9.0 click-8.5.1 gunicorn-23.0.0 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 packaging-26.4 python-dotenv-1.2.1 werkzeug-3.1.9
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Rules updated
+Rules updated (v6)
+Rules updated
+Rules updated (v6)
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Firewall is active and enabled on system startup
+Firewall reloaded
+Created symlink /etc/systemd/system/multi-user.target.wants/webapp.service → /etc/systemd/system/webapp.service.
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable cron
+2026-12-17T16:59:34+00:00 Reloading SSH only after authorized key and sshd syntax checks passed
+2026-12-17T16:59:35+00:00 SSH key login verified: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T16:59:35+00:00 Password-only SSH correctly rejected
+Failed to reload cron.service: Job type reload is not applicable for unit cron.service.
+2026-12-17T16:59:35+00:00 ERROR setup failed at line 144 (exit 3)
+
+== Idempotent provisioning rerun ==
+2026-12-17T16:59:54+00:00 Installing Ubuntu runtime and administration packages
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:5 http://packages.ros.org/ros2/ubuntu noble InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-venv is already the newest version (3.12.3-0ubuntu2.1).
+python3-pip is already the newest version (24.0+dfsg-1ubuntu1.3).
+nginx is already the newest version (1.24.0-2ubuntu7.23).
+openssh-server is already the newest version (1:9.6p1-3ubuntu13.20).
+ufw is already the newest version (0.36.2-6).
+dnsutils is already the newest version (1:9.18.39-0ubuntu0.24.04.9).
+cron is already the newest version (3.0pl1-184ubuntu2).
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 350 not upgraded.
+2026-12-17T16:59:59+00:00 Provisioning from /home/rudra/stde202-devops
+Requirement already satisfied: pip in /opt/webapp/venv/lib/python3.12/site-packages (26.3.1)
+Requirement already satisfied: Flask==3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 1)) (3.1.2)
+Requirement already satisfied: gunicorn==23.0.0 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 2)) (23.0.0)
+Requirement already satisfied: python-dotenv==1.2.1 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 3)) (1.2.1)
+Requirement already satisfied: blinker>=1.9.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: packaging in /opt/webapp/venv/lib/python3.12/site-packages (from gunicorn==23.0.0->-r /opt/webapp/app/requirements.txt (line 2)) (26.4)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026-12-17T17:00:05+00:00 ERROR setup failed at line 92 (exit 141)
+
+== Provisioning retry after pipefail fix ==
+2026-12-17T17:00:22+00:00 Installing Ubuntu runtime and administration packages
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:5 http://packages.ros.org/ros2/ubuntu noble InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-venv is already the newest version (3.12.3-0ubuntu2.1).
+python3-pip is already the newest version (24.0+dfsg-1ubuntu1.3).
+nginx is already the newest version (1.24.0-2ubuntu7.23).
+openssh-server is already the newest version (1:9.6p1-3ubuntu13.20).
+ufw is already the newest version (0.36.2-6).
+dnsutils is already the newest version (1:9.18.39-0ubuntu0.24.04.9).
+cron is already the newest version (3.0pl1-184ubuntu2).
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 350 not upgraded.
+2026-12-17T17:00:25+00:00 Provisioning from /home/rudra/stde202-devops
+Requirement already satisfied: pip in /opt/webapp/venv/lib/python3.12/site-packages (26.3.1)
+Requirement already satisfied: Flask==3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 1)) (3.1.2)
+Requirement already satisfied: gunicorn==23.0.0 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 2)) (23.0.0)
+Requirement already satisfied: python-dotenv==1.2.1 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 3)) (1.2.1)
+Requirement already satisfied: blinker>=1.9.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: packaging in /opt/webapp/venv/lib/python3.12/site-packages (from gunicorn==23.0.0->-r /opt/webapp/app/requirements.txt (line 2)) (26.4)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+2026-12-17T17:00:32+00:00 ERROR setup failed at line 93 (exit 141)
+2026-12-17T17:00:32+00:00 ERROR setup failed at line 93 (exit 141)
+
+== Provisioning retry after sshd pipeline fix ==
+2026-12-17T17:00:56+00:00 Installing Ubuntu runtime and administration packages
+Hit:1 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:2 http://packages.ros.org/ros2/ubuntu noble InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:4 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-venv is already the newest version (3.12.3-0ubuntu2.1).
+python3-pip is already the newest version (24.0+dfsg-1ubuntu1.3).
+nginx is already the newest version (1.24.0-2ubuntu7.23).
+openssh-server is already the newest version (1:9.6p1-3ubuntu13.20).
+ufw is already the newest version (0.36.2-6).
+dnsutils is already the newest version (1:9.18.39-0ubuntu0.24.04.9).
+cron is already the newest version (3.0pl1-184ubuntu2).
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 350 not upgraded.
+2026-12-17T17:01:01+00:00 Provisioning from /home/rudra/stde202-devops
+Requirement already satisfied: pip in /opt/webapp/venv/lib/python3.12/site-packages (26.3.1)
+Requirement already satisfied: Flask==3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 1)) (3.1.2)
+Requirement already satisfied: gunicorn==23.0.0 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 2)) (23.0.0)
+Requirement already satisfied: python-dotenv==1.2.1 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 3)) (1.2.1)
+Requirement already satisfied: blinker>=1.9.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: packaging in /opt/webapp/venv/lib/python3.12/site-packages (from gunicorn==23.0.0->-r /opt/webapp/app/requirements.txt (line 2)) (26.4)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Firewall is active and enabled on system startup
+Firewall reloaded
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable cron
+2026-12-17T17:01:14+00:00 Reloading SSH only after authorized key and sshd syntax checks passed
+2026-12-17T17:01:15+00:00 SSH key login verified: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T17:01:15+00:00 Password-only SSH correctly rejected
+2026-12-17T17:01:15+00:00 Provisioning complete
+● webapp.service - STDE202 Flask application served by Gunicorn
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Thu 2026-12-17 17:01:13 UTC; 2s ago
+   Main PID: 7603 (code=exited, status=203/EXEC)
+        CPU: 16ms
+
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 16:59:10 UTC; 2min 5s ago
+       Docs: man:nginx(8)
+   Main PID: 3422 (nginx)
+      Tasks: 17 (limit: 9331)
+     Memory: 12.1M (peak: 25.9M)
+        CPU: 378ms
+     CGroup: /system.slice/nginx.service
+             ├─3422 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─7733 "nginx: worker process"
+             ├─7736 "nginx: worker process"
+             ├─7737 "nginx: worker process"
+             ├─7738 "nginx: worker process"
+             ├─7740 "nginx: worker process"
+             ├─7741 "nginx: worker process"
+             ├─7742 "nginx: worker process"
+             ├─7744 "nginx: worker process"
+             ├─7745 "nginx: worker process"
+             ├─7746 "nginx: worker process"
+             ├─7748 "nginx: worker process"
+             ├─7749 "nginx: worker process"
+             ├─7750 "nginx: worker process"
+             ├─7751 "nginx: worker process"
+             ├─7752 "nginx: worker process"
+             └─7753 "nginx: worker process"
+
+Dec 17 16:59:10 RspsG15 systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 16:59:10 RspsG15 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 16:59:33 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 16:59:33 RspsG15 nginx[4432]: 2026/12/17 16:59:33 [notice] 4432#4432: signal process started
+Dec 17 16:59:33 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 17:01:13 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 17:01:13 RspsG15 nginx[7732]: 2026/12/17 17:01:13 [notice] 7732#7732: signal process started
+Dec 17 17:01:13 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 16:29:17 UTC; 31min ago
+TriggeredBy: ● ssh.socket
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+    Process: 7877 ExecReload=/usr/sbin/sshd -t (code=exited, status=0/SUCCESS)
+    Process: 7878 ExecReload=/bin/kill -HUP $MAINPID (code=exited, status=0/SUCCESS)
+   Main PID: 1846 (sshd)
+      Tasks: 1 (limit: 9331)
+     Memory: 3.1M (peak: 6.0M)
+        CPU: 396ms
+     CGroup: /system.slice/ssh.service
+             └─1846 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Dec 17 16:59:35 RspsG15 sshd[4633]: Connection closed by authenticating user rudra 127.0.0.1 port 56688 [preauth]
+Dec 17 17:01:14 RspsG15 systemd[1]: Reloading ssh.service - OpenBSD Secure Shell server...
+Dec 17 17:01:14 RspsG15 sshd[1846]: Received SIGHUP; restarting.
+Dec 17 17:01:14 RspsG15 systemd[1]: Reloaded ssh.service - OpenBSD Secure Shell server.
+Dec 17 17:01:14 RspsG15 sshd[1846]: Server listening on 0.0.0.0 port 22.
+Dec 17 17:01:14 RspsG15 sshd[1846]: Server listening on :: port 22.
+Dec 17 17:01:14 RspsG15 sshd[7884]: Accepted publickey for rudra from 127.0.0.1 port 46102 ssh2: ED25519 SHA256:oeXiyZsqIGGUJawPubY0v17D0OWne7R2PCD4Dbpi7VY
+Dec 17 17:01:14 RspsG15 sshd[7884]: pam_unix(sshd:session): session opened for user rudra(uid=1000) by rudra(uid=0)
+Dec 17 17:01:15 RspsG15 sshd[7884]: pam_unix(sshd:session): session closed for user rudra
+Dec 17 17:01:15 RspsG15 sshd[7930]: Connection closed by authenticating user rudra 127.0.0.1 port 46104 [preauth]
+
+○ ufw.service - Uncomplicated firewall
+     Loaded: loaded (/usr/lib/systemd/system/ufw.service; enabled; preset: enabled)
+     Active: inactive (dead)
+       Docs: man:ufw(8)
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+
+== Diagnose Gunicorn service execution ==
+× webapp.service - STDE202 Flask application served by Gunicorn
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; preset: enabled)
+     Active: failed (Result: exit-code) since Thu 2026-12-17 17:01:16 UTC; 11s ago
+   Duration: 15ms
+   Main PID: 7603 (code=exited, status=203/EXEC)
+        CPU: 16ms
+
+Dec 17 17:01:16 RspsG15 systemd[1]: webapp.service: Scheduled restart job, restart counter is at 1.
+Dec 17 17:01:16 RspsG15 systemd[1]: webapp.service: Start request repeated too quickly.
+Dec 17 17:01:16 RspsG15 systemd[1]: webapp.service: Failed with result 'exit-code'.
+Dec 17 17:01:16 RspsG15 systemd[1]: Failed to start webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:00:59 RspsG15 systemd[1]: webapp.service: Main process exited, code=exited, status=203/EXEC
+Dec 17 17:00:59 RspsG15 systemd[1]: webapp.service: Failed with result 'exit-code'.
+Dec 17 17:01:02 RspsG15 systemd[1]: webapp.service: Scheduled restart job, restart counter is at 27.
+Dec 17 17:01:02 RspsG15 systemd[1]: Started webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:01:02 RspsG15 (gunicorn)[5973]: webapp.service: Failed to execute /opt/webapp/venv/bin/gunicorn: Permission denied
+Dec 17 17:01:02 RspsG15 systemd[1]: webapp.service: Main process exited, code=exited, status=203/EXEC
+Dec 17 17:01:02 RspsG15 systemd[1]: webapp.service: Failed with result 'exit-code'.
+Dec 17 17:01:06 RspsG15 systemd[1]: webapp.service: Scheduled restart job, restart counter is at 28.
+Dec 17 17:01:06 RspsG15 systemd[1]: Started webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:01:06 RspsG15 (gunicorn)[6013]: webapp.service: Failed to execute /opt/webapp/venv/bin/gunicorn: Permission denied
+Dec 17 17:01:06 RspsG15 systemd[1]: webapp.service: Main process exited, code=exited, status=203/EXEC
+Dec 17 17:01:06 RspsG15 systemd[1]: webapp.service: Failed with result 'exit-code'.
+Dec 17 17:01:10 RspsG15 systemd[1]: webapp.service: Scheduled restart job, restart counter is at 29.
+Dec 17 17:01:10 RspsG15 systemd[1]: Started webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:01:10 RspsG15 (gunicorn)[7065]: webapp.service: Failed to execute /opt/webapp/venv/bin/gunicorn: Permission denied
+Dec 17 17:01:10 RspsG15 systemd[1]: webapp.service: Main process exited, code=exited, status=203/EXEC
+Dec 17 17:01:10 RspsG15 systemd[1]: webapp.service: Failed with result 'exit-code'.
+Dec 17 17:01:13 RspsG15 systemd[1]: webapp.service: Scheduled restart job, restart counter is at 30.
+Dec 17 17:01:13 RspsG15 systemd[1]: Started webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:01:13 RspsG15 systemd[1]: Stopping webapp.service - STDE202 Flask application served by Gunicorn...
+Dec 17 17:01:13 RspsG15 systemd[1]: webapp.service: Deactivated successfully.
+Dec 17 17:01:13 RspsG15 systemd[1]: Stopped webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:01:13 RspsG15 systemd[1]: Started webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:01:13 RspsG15 (gunicorn)[7603]: webapp.service: Failed to execute /opt/webapp/venv/bin/gunicorn: Permission denied
+Dec 17 17:01:13 RspsG15 systemd[1]: webapp.service: Main process exited, code=exited, status=203/EXEC
+Dec 17 17:01:13 RspsG15 systemd[1]: webapp.service: Failed with result 'exit-code'.
+Dec 17 17:01:16 RspsG15 systemd[1]: webapp.service: Scheduled restart job, restart counter is at 1.
+Dec 17 17:01:16 RspsG15 systemd[1]: webapp.service: Start request repeated too quickly.
+Dec 17 17:01:16 RspsG15 systemd[1]: webapp.service: Failed with result 'exit-code'.
+Dec 17 17:01:16 RspsG15 systemd[1]: Failed to start webapp.service - STDE202 Flask application served by Gunicorn.
+== executable path ==
+f: /opt/webapp/venv/bin/gunicorn
+drwxr-xr-x root root /
+drwxr-xr-x root root opt
+drwxr-xr-x root root webapp
+drwxr-x--- root root venv
+drwxr-x--- root root bin
+-rwxr-xr-x root root gunicorn
+-rwxr-xr-x 1 root root 177 Dec 17 16:59 /opt/webapp/venv/bin/gunicorn
+lrwxrwxrwx 1 root root   7 Dec 17 16:59 /opt/webapp/venv/bin/python -> python3
+== effective unit ==
+# /etc/systemd/system/webapp.service
+[Unit]
+Description=STDE202 Flask application served by Gunicorn
+After=network.target
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp/app
+EnvironmentFile=/etc/webapp/.env
+ExecStart=/opt/webapp/venv/bin/gunicorn --workers ${GUNICORN_WORKERS} --bind ${APP_BIND_HOST}:${APP_PORT} --access-logfile - --error-logfile - wsgi:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/webapp
+
+[Install]
+WantedBy=multi-user.target
+== app directory ==
+
+== Provisioning after service ownership fix ==
+2026-12-17T17:01:52+00:00 Installing Ubuntu runtime and administration packages
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://packages.ros.org/ros2/ubuntu noble InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-venv is already the newest version (3.12.3-0ubuntu2.1).
+python3-pip is already the newest version (24.0+dfsg-1ubuntu1.3).
+nginx is already the newest version (1.24.0-2ubuntu7.23).
+openssh-server is already the newest version (1:9.6p1-3ubuntu13.20).
+ufw is already the newest version (0.36.2-6).
+dnsutils is already the newest version (1:9.18.39-0ubuntu0.24.04.9).
+cron is already the newest version (3.0pl1-184ubuntu2).
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 350 not upgraded.
+2026-12-17T17:01:55+00:00 Provisioning from /home/rudra/stde202-devops
+Requirement already satisfied: pip in /opt/webapp/venv/lib/python3.12/site-packages (26.3.1)
+Requirement already satisfied: Flask==3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 1)) (3.1.2)
+Requirement already satisfied: gunicorn==23.0.0 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 2)) (23.0.0)
+Requirement already satisfied: python-dotenv==1.2.1 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 3)) (1.2.1)
+Requirement already satisfied: blinker>=1.9.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: packaging in /opt/webapp/venv/lib/python3.12/site-packages (from gunicorn==23.0.0->-r /opt/webapp/app/requirements.txt (line 2)) (26.4)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Firewall is active and enabled on system startup
+Firewall reloaded
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable cron
+2026-12-17T17:02:06+00:00 Reloading SSH only after authorized key and sshd syntax checks passed
+2026-12-17T17:02:07+00:00 SSH key login verified: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T17:02:07+00:00 Password-only SSH correctly rejected
+2026-12-17T17:02:07+00:00 Provisioning complete
+● webapp.service - STDE202 Flask application served by Gunicorn
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 17:02:04 UTC; 2s ago
+   Main PID: 9944 (gunicorn)
+      Tasks: 3 (limit: 9331)
+     Memory: 41.7M (peak: 41.7M)
+        CPU: 410ms
+     CGroup: /system.slice/webapp.service
+             ├─9944 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+             ├─9990 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+             └─9991 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+
+Dec 17 17:02:04 RspsG15 systemd[1]: Started webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:02:04 RspsG15 gunicorn[9944]: [2026-12-17 17:02:04 +0000] [9944] [INFO] Starting gunicorn 23.0.0
+Dec 17 17:02:04 RspsG15 gunicorn[9944]: [2026-12-17 17:02:04 +0000] [9944] [INFO] Listening at: http://127.0.0.1:8000 (9944)
+Dec 17 17:02:04 RspsG15 gunicorn[9944]: [2026-12-17 17:02:04 +0000] [9944] [INFO] Using worker: sync
+Dec 17 17:02:04 RspsG15 gunicorn[9990]: [2026-12-17 17:02:04 +0000] [9990] [INFO] Booting worker with pid: 9990
+Dec 17 17:02:04 RspsG15 gunicorn[9991]: [2026-12-17 17:02:04 +0000] [9991] [INFO] Booting worker with pid: 9991
+
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 16:59:10 UTC; 2min 57s ago
+       Docs: man:nginx(8)
+   Main PID: 3422 (nginx)
+      Tasks: 17 (limit: 9331)
+     Memory: 12.2M (peak: 25.9M)
+        CPU: 464ms
+     CGroup: /system.slice/nginx.service
+             ├─ 3422 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─10076 "nginx: worker process"
+             ├─10079 "nginx: worker process"
+             ├─10080 "nginx: worker process"
+             ├─10081 "nginx: worker process"
+             ├─10082 "nginx: worker process"
+             ├─10083 "nginx: worker process"
+             ├─10085 "nginx: worker process"
+             ├─10087 "nginx: worker process"
+             ├─10089 "nginx: worker process"
+             ├─10090 "nginx: worker process"
+             ├─10091 "nginx: worker process"
+             ├─10092 "nginx: worker process"
+             ├─10093 "nginx: worker process"
+             ├─10094 "nginx: worker process"
+             ├─10095 "nginx: worker process"
+             └─10096 "nginx: worker process"
+
+Dec 17 16:59:10 RspsG15 systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 16:59:33 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 16:59:33 RspsG15 nginx[4432]: 2026/12/17 16:59:33 [notice] 4432#4432: signal process started
+Dec 17 16:59:33 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 17:01:13 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 17:01:13 RspsG15 nginx[7732]: 2026/12/17 17:01:13 [notice] 7732#7732: signal process started
+Dec 17 17:01:13 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 17:02:05 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 17:02:05 RspsG15 nginx[10075]: 2026/12/17 17:02:05 [notice] 10075#10075: signal process started
+Dec 17 17:02:05 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 16:29:17 UTC; 32min ago
+TriggeredBy: ● ssh.socket
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+    Process: 10226 ExecReload=/usr/sbin/sshd -t (code=exited, status=0/SUCCESS)
+    Process: 10228 ExecReload=/bin/kill -HUP $MAINPID (code=exited, status=0/SUCCESS)
+   Main PID: 1846 (sshd)
+      Tasks: 1 (limit: 9331)
+     Memory: 3.4M (peak: 6.2M)
+        CPU: 521ms
+     CGroup: /system.slice/ssh.service
+             └─1846 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Dec 17 17:01:15 RspsG15 sshd[7930]: Connection closed by authenticating user rudra 127.0.0.1 port 46104 [preauth]
+Dec 17 17:02:06 RspsG15 systemd[1]: Reloading ssh.service - OpenBSD Secure Shell server...
+Dec 17 17:02:06 RspsG15 sshd[1846]: Received SIGHUP; restarting.
+Dec 17 17:02:06 RspsG15 sshd[1846]: Server listening on 0.0.0.0 port 22.
+Dec 17 17:02:06 RspsG15 sshd[1846]: Server listening on :: port 22.
+Dec 17 17:02:06 RspsG15 systemd[1]: Reloaded ssh.service - OpenBSD Secure Shell server.
+Dec 17 17:02:06 RspsG15 sshd[10233]: Accepted publickey for rudra from 127.0.0.1 port 52312 ssh2: ED25519 SHA256:oeXiyZsqIGGUJawPubY0v17D0OWne7R2PCD4Dbpi7VY
+Dec 17 17:02:06 RspsG15 sshd[10233]: pam_unix(sshd:session): session opened for user rudra(uid=1000) by rudra(uid=0)
+Dec 17 17:02:07 RspsG15 sshd[10233]: pam_unix(sshd:session): session closed for user rudra
+Dec 17 17:02:07 RspsG15 sshd[10270]: Connection closed by authenticating user rudra 127.0.0.1 port 52320 [preauth]
+
+● cron.service - Regular background program processing daemon
+     Loaded: loaded (/usr/lib/systemd/system/cron.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 17:02:07 UTC; 44ms ago
+       Docs: man:cron(8)
+   Main PID: 10286 (cron)
+      Tasks: 1 (limit: 9331)
+     Memory: 500.0K (peak: 500.0K)
+        CPU: 2ms
+     CGroup: /system.slice/cron.service
+             └─10286 /usr/sbin/cron -f -P
+
+Dec 17 17:02:07 RspsG15 systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 17 17:02:07 RspsG15 cron[10286]: (CRON) INFO (pidfile fd = 3)
+Dec 17 17:02:07 RspsG15 cron[10286]: (CRON) INFO (Skipping @reboot jobs -- not system startup)
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+
+== Post-deployment smoke verification ==
+2026-12-17T17:02:23+00:00 ERROR environment file unreadable: /etc/webapp/.env
+
+== Post-deployment smoke verification (root) ==
+2026-12-17T17:02:45+00:00 PASS systemd webapp.service active
+2026-12-17T17:02:45+00:00 PASS systemd nginx.service active
+2026-12-17T17:02:45+00:00 PASS systemd ssh.service active
+2026-12-17T17:02:45+00:00 PASS systemd cron.service active
+{"app":"STDE202 DevOps Web Application","environment":"production","message":"Application is running","version":"1.0.0"}
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T17:02:45+00:00 PASS Nginx reverse proxy and application health endpoint
+LISTEN 0      2048        127.0.0.1:8000      0.0.0.0:*    users:(("gunicorn",pid=9991,fd=5),("gunicorn",pid=9990,fd=5),("gunicorn",pid=9944,fd=5))                                                                                                                                                                                                                                                                                                                                                       
+LISTEN 0      4096          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=144))                                                                                                                                                                                                                                                                                                                                                                                        
+LISTEN 0      511           0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=10096,fd=5),("nginx",pid=10095,fd=5),("nginx",pid=10094,fd=5),("nginx",pid=10093,fd=5),("nginx",pid=10092,fd=5),("nginx",pid=10091,fd=5),("nginx",pid=10090,fd=5),("nginx",pid=10089,fd=5),("nginx",pid=10087,fd=5),("nginx",pid=10085,fd=5),("nginx",pid=10083,fd=5),("nginx",pid=10082,fd=5),("nginx",pid=10081,fd=5),("nginx",pid=10080,fd=5),("nginx",pid=10079,fd=5),("nginx",pid=10076,fd=5),("nginx",pid=3422,fd=5))
+LISTEN 0      4096             [::]:22           [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=145))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T17:02:45+00:00 PASS expected TCP listeners are present
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+2026-12-17T17:02:45+00:00 PASS UFW allows configured web and SSH ports
+2026-12-17T17:02:45+00:00 PASS sshd syntax valid; password authentication disabled
+Host key verification failed.
+2026-12-17T17:02:45+00:00 ERROR verification failed at line 56 (exit 255)
+2026-12-17T17:02:45+00:00 ERROR verification failed at line 56 (exit 255)
+
+== Full post-deployment smoke verification ==
+2026-12-17T17:03:03+00:00 PASS systemd webapp.service active
+2026-12-17T17:03:03+00:00 PASS systemd nginx.service active
+2026-12-17T17:03:03+00:00 PASS systemd ssh.service active
+2026-12-17T17:03:03+00:00 PASS systemd cron.service active
+{"app":"STDE202 DevOps Web Application","environment":"production","message":"Application is running","version":"1.0.0"}
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T17:03:03+00:00 PASS Nginx reverse proxy and application health endpoint
+LISTEN 0      2048        127.0.0.1:8000      0.0.0.0:*    users:(("gunicorn",pid=9991,fd=5),("gunicorn",pid=9990,fd=5),("gunicorn",pid=9944,fd=5))                                                                                                                                                                                                                                                                                                                                                       
+LISTEN 0      4096          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=144))                                                                                                                                                                                                                                                                                                                                                                                        
+LISTEN 0      511           0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=10096,fd=5),("nginx",pid=10095,fd=5),("nginx",pid=10094,fd=5),("nginx",pid=10093,fd=5),("nginx",pid=10092,fd=5),("nginx",pid=10091,fd=5),("nginx",pid=10090,fd=5),("nginx",pid=10089,fd=5),("nginx",pid=10087,fd=5),("nginx",pid=10085,fd=5),("nginx",pid=10083,fd=5),("nginx",pid=10082,fd=5),("nginx",pid=10081,fd=5),("nginx",pid=10080,fd=5),("nginx",pid=10079,fd=5),("nginx",pid=10076,fd=5),("nginx",pid=3422,fd=5))
+LISTEN 0      4096             [::]:22           [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=145))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T17:03:03+00:00 PASS expected TCP listeners are present
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+2026-12-17T17:03:04+00:00 PASS UFW allows configured web and SSH ports
+2026-12-17T17:03:04+00:00 PASS sshd syntax valid; password authentication disabled
+2026-12-17T17:03:04+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T17:03:04+00:00 PASS password-only SSH rejected
+2026-12-17T17:03:04+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T17:03:05+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-17T17:03:05+00:00 Verification complete
+
+== Run monitor as service account ==
+2026-12-17T17:03:06+00:00 INFO cpu=0% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
+2026-12-17T17:03:06+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+
+== Service activity ==
+active
+active
+active
+active
+
+== Idempotence rerun ==
+2026-12-17T17:03:33+00:00 Installing Ubuntu runtime and administration packages
+Hit:1 http://archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://security.ubuntu.com/ubuntu noble-security InRelease
+Hit:3 http://archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:4 http://packages.ros.org/ros2/ubuntu noble InRelease
+Hit:5 http://archive.ubuntu.com/ubuntu noble-backports InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+python3-venv is already the newest version (3.12.3-0ubuntu2.1).
+python3-pip is already the newest version (24.0+dfsg-1ubuntu1.3).
+nginx is already the newest version (1.24.0-2ubuntu7.23).
+openssh-server is already the newest version (1:9.6p1-3ubuntu13.20).
+ufw is already the newest version (0.36.2-6).
+dnsutils is already the newest version (1:9.18.39-0ubuntu0.24.04.9).
+cron is already the newest version (3.0pl1-184ubuntu2).
+curl is already the newest version (8.5.0-2ubuntu10.16).
+0 upgraded, 0 newly installed, 0 to remove and 350 not upgraded.
+2026-12-17T17:03:36+00:00 Provisioning from /home/rudra/stde202-devops
+Requirement already satisfied: pip in /opt/webapp/venv/lib/python3.12/site-packages (26.3.1)
+Requirement already satisfied: Flask==3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 1)) (3.1.2)
+Requirement already satisfied: gunicorn==23.0.0 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 2)) (23.0.0)
+Requirement already satisfied: python-dotenv==1.2.1 in /opt/webapp/venv/lib/python3.12/site-packages (from -r /opt/webapp/app/requirements.txt (line 3)) (1.2.1)
+Requirement already satisfied: blinker>=1.9.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (1.9.0)
+Requirement already satisfied: click>=8.1.3 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (8.5.1)
+Requirement already satisfied: itsdangerous>=2.2.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (2.2.0)
+Requirement already satisfied: jinja2>=3.1.2 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.6)
+Requirement already satisfied: markupsafe>=2.1.1 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.0.4)
+Requirement already satisfied: werkzeug>=3.1.0 in /opt/webapp/venv/lib/python3.12/site-packages (from Flask==3.1.2->-r /opt/webapp/app/requirements.txt (line 1)) (3.1.9)
+Requirement already satisfied: packaging in /opt/webapp/venv/lib/python3.12/site-packages (from gunicorn==23.0.0->-r /opt/webapp/app/requirements.txt (line 2)) (26.4)
+nginx: the configuration file /etc/nginx/nginx.conf syntax is ok
+nginx: configuration file /etc/nginx/nginx.conf test is successful
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Skipping adding existing rule
+Skipping adding existing rule (v6)
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+Firewall is active and enabled on system startup
+Firewall reloaded
+Synchronizing state of nginx.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable nginx
+Synchronizing state of cron.service with SysV service script with /usr/lib/systemd/systemd-sysv-install.
+Executing: /usr/lib/systemd/systemd-sysv-install enable cron
+2026-12-17T17:03:46+00:00 Reloading SSH only after authorized key and sshd syntax checks passed
+2026-12-17T17:03:46+00:00 SSH key login verified: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T17:03:47+00:00 Password-only SSH correctly rejected
+2026-12-17T17:03:47+00:00 Provisioning complete
+● webapp.service - STDE202 Flask application served by Gunicorn
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 17:03:44 UTC; 2s ago
+   Main PID: 12553 (gunicorn)
+      Tasks: 3 (limit: 9331)
+     Memory: 41.4M (peak: 41.7M)
+        CPU: 390ms
+     CGroup: /system.slice/webapp.service
+             ├─12553 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+             ├─12599 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+             └─12600 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+
+Dec 17 17:03:44 RspsG15 systemd[1]: Started webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:03:45 RspsG15 gunicorn[12553]: [2026-12-17 17:03:45 +0000] [12553] [INFO] Starting gunicorn 23.0.0
+Dec 17 17:03:45 RspsG15 gunicorn[12553]: [2026-12-17 17:03:45 +0000] [12553] [INFO] Listening at: http://127.0.0.1:8000 (12553)
+Dec 17 17:03:45 RspsG15 gunicorn[12553]: [2026-12-17 17:03:45 +0000] [12553] [INFO] Using worker: sync
+Dec 17 17:03:45 RspsG15 gunicorn[12599]: [2026-12-17 17:03:45 +0000] [12599] [INFO] Booting worker with pid: 12599
+Dec 17 17:03:45 RspsG15 gunicorn[12600]: [2026-12-17 17:03:45 +0000] [12600] [INFO] Booting worker with pid: 12600
+
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 16:59:10 UTC; 4min 36s ago
+       Docs: man:nginx(8)
+   Main PID: 3422 (nginx)
+      Tasks: 17 (limit: 9331)
+     Memory: 12.4M (peak: 25.9M)
+        CPU: 602ms
+     CGroup: /system.slice/nginx.service
+             ├─ 3422 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─12686 "nginx: worker process"
+             ├─12688 "nginx: worker process"
+             ├─12689 "nginx: worker process"
+             ├─12690 "nginx: worker process"
+             ├─12691 "nginx: worker process"
+             ├─12692 "nginx: worker process"
+             ├─12693 "nginx: worker process"
+             ├─12694 "nginx: worker process"
+             ├─12696 "nginx: worker process"
+             ├─12698 "nginx: worker process"
+             ├─12699 "nginx: worker process"
+             ├─12701 "nginx: worker process"
+             ├─12702 "nginx: worker process"
+             ├─12703 "nginx: worker process"
+             ├─12704 "nginx: worker process"
+             └─12705 "nginx: worker process"
+
+Dec 17 16:59:33 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 17:01:13 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 17:01:13 RspsG15 nginx[7732]: 2026/12/17 17:01:13 [notice] 7732#7732: signal process started
+Dec 17 17:01:13 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 17:02:05 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 17:02:05 RspsG15 nginx[10075]: 2026/12/17 17:02:05 [notice] 10075#10075: signal process started
+Dec 17 17:02:05 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 17:03:45 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 17:03:45 RspsG15 nginx[12684]: 2026/12/17 17:03:45 [notice] 12684#12684: signal process started
+Dec 17 17:03:45 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+
+● ssh.service - OpenBSD Secure Shell server
+     Loaded: loaded (/usr/lib/systemd/system/ssh.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 16:29:17 UTC; 34min ago
+TriggeredBy: ● ssh.socket
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+    Process: 12835 ExecReload=/usr/sbin/sshd -t (code=exited, status=0/SUCCESS)
+    Process: 12837 ExecReload=/bin/kill -HUP $MAINPID (code=exited, status=0/SUCCESS)
+   Main PID: 1846 (sshd)
+      Tasks: 1 (limit: 9331)
+     Memory: 3.0M (peak: 6.2M)
+        CPU: 705ms
+     CGroup: /system.slice/ssh.service
+             └─1846 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+
+Dec 17 17:03:04 RspsG15 sshd[10555]: Connection closed by authenticating user rudra 127.0.0.1 port 57734 [preauth]
+Dec 17 17:03:46 RspsG15 systemd[1]: Reloading ssh.service - OpenBSD Secure Shell server...
+Dec 17 17:03:46 RspsG15 sshd[1846]: Received SIGHUP; restarting.
+Dec 17 17:03:46 RspsG15 sshd[1846]: Server listening on 0.0.0.0 port 22.
+Dec 17 17:03:46 RspsG15 sshd[1846]: Server listening on :: port 22.
+Dec 17 17:03:46 RspsG15 systemd[1]: Reloaded ssh.service - OpenBSD Secure Shell server.
+Dec 17 17:03:46 RspsG15 sshd[12842]: Accepted publickey for rudra from 127.0.0.1 port 47204 ssh2: ED25519 SHA256:oeXiyZsqIGGUJawPubY0v17D0OWne7R2PCD4Dbpi7VY
+Dec 17 17:03:46 RspsG15 sshd[12842]: pam_unix(sshd:session): session opened for user rudra(uid=1000) by rudra(uid=0)
+Dec 17 17:03:46 RspsG15 sshd[12842]: pam_unix(sshd:session): session closed for user rudra
+Dec 17 17:03:47 RspsG15 sshd[12879]: Connection closed by authenticating user rudra 127.0.0.1 port 47214 [preauth]
+
+● cron.service - Regular background program processing daemon
+     Loaded: loaded (/usr/lib/systemd/system/cron.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 17:03:47 UTC; 37ms ago
+       Docs: man:cron(8)
+   Main PID: 12895 (cron)
+      Tasks: 1 (limit: 9331)
+     Memory: 348.0K (peak: 504.0K)
+        CPU: 2ms
+     CGroup: /system.slice/cron.service
+             └─12895 /usr/sbin/cron -f -P
+
+Dec 17 17:03:47 RspsG15 systemd[1]: Started cron.service - Regular background program processing daemon.
+Dec 17 17:03:47 RspsG15 (cron)[12895]: cron.service: Referenced but unset environment variable evaluates to an empty string: EXTRA_OPTS
+Dec 17 17:03:47 RspsG15 cron[12895]: (CRON) INFO (pidfile fd = 3)
+Dec 17 17:03:47 RspsG15 cron[12895]: (CRON) INFO (Skipping @reboot jobs -- not system startup)
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+
+== Verify after idempotence rerun ==
+2026-12-17T17:03:47+00:00 PASS systemd webapp.service active
+2026-12-17T17:03:47+00:00 PASS systemd nginx.service active
+2026-12-17T17:03:47+00:00 PASS systemd ssh.service active
+2026-12-17T17:03:47+00:00 PASS systemd cron.service active
+{"app":"STDE202 DevOps Web Application","environment":"production","message":"Application is running","version":"1.0.0"}
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T17:03:47+00:00 PASS Nginx reverse proxy and application health endpoint
+LISTEN 0      2048        127.0.0.1:8000      0.0.0.0:*    users:(("gunicorn",pid=12600,fd=5),("gunicorn",pid=12599,fd=5),("gunicorn",pid=12553,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+LISTEN 0      4096          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=144))                                                                                                                                                                                                                                                                                                                                                                                        
+LISTEN 0      511           0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=12705,fd=5),("nginx",pid=12704,fd=5),("nginx",pid=12703,fd=5),("nginx",pid=12702,fd=5),("nginx",pid=12701,fd=5),("nginx",pid=12699,fd=5),("nginx",pid=12698,fd=5),("nginx",pid=12696,fd=5),("nginx",pid=12694,fd=5),("nginx",pid=12693,fd=5),("nginx",pid=12692,fd=5),("nginx",pid=12691,fd=5),("nginx",pid=12690,fd=5),("nginx",pid=12689,fd=5),("nginx",pid=12688,fd=5),("nginx",pid=12686,fd=5),("nginx",pid=3422,fd=5))
+LISTEN 0      4096             [::]:22           [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=145))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T17:03:47+00:00 PASS expected TCP listeners are present
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+2026-12-17T17:03:47+00:00 PASS UFW allows configured web and SSH ports
+2026-12-17T17:03:47+00:00 PASS sshd syntax valid; password authentication disabled
+2026-12-17T17:03:47+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T17:03:48+00:00 PASS password-only SSH rejected
+2026-12-17T17:03:48+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T17:03:48+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+
+== Deliberate failure: stop app and observe diagnostics ==
+Health HTTP status while stopped: 502
+Service state: inactive
+Monitor response during outage:
+2026-12-17T17:04:01+00:00 INFO cpu=0% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
+2026-12-17T17:04:01+00:00 WARN health check failed: curl: (22) The requested URL returned error: 502
+Expected: monitor reported unhealthy endpoint
+Recent Nginx diagnostics:
+Dec 17 17:02:05 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 17:02:05 RspsG15 nginx[10075]: 2026/12/17 17:02:05 [notice] 10075#10075: signal process started
+Dec 17 17:02:05 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+Dec 17 17:03:45 RspsG15 systemd[1]: Reloading nginx.service - A high performance web server and a reverse proxy server...
+Dec 17 17:03:45 RspsG15 nginx[12684]: 2026/12/17 17:03:45 [notice] 12684#12684: signal process started
+Dec 17 17:03:45 RspsG15 systemd[1]: Reloaded nginx.service - A high performance web server and a reverse proxy server.
+
+== Recovery ==
+active
+curl: (22) The requested URL returned error: 502
+
+== Recover app with readiness retry ==
+health response: {"app":"STDE202 DevOps Web Application","status":"ok"}
+active
+● webapp.service - STDE202 Flask application served by Gunicorn
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; preset: enabled)
+     Active: active (running) since Thu 2026-12-17 17:04:01 UTC; 11s ago
+   Main PID: 13084 (gunicorn)
+      Tasks: 3 (limit: 9331)
+     Memory: 42.6M (peak: 42.6M)
+        CPU: 341ms
+     CGroup: /system.slice/webapp.service
+             ├─13084 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+             ├─13090 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+             └─13091 /opt/webapp/venv/bin/python3 /opt/webapp/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:8000 --access-logfile - --error-logfile - wsgi:app
+
+Dec 17 17:04:01 RspsG15 systemd[1]: Started webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 17:04:01 RspsG15 gunicorn[13084]: [2026-12-17 17:04:01 +0000] [13084] [INFO] Starting gunicorn 23.0.0
+Dec 17 17:04:01 RspsG15 gunicorn[13084]: [2026-12-17 17:04:01 +0000] [13084] [INFO] Listening at: http://127.0.0.1:8000 (13084)
+Dec 17 17:04:01 RspsG15 gunicorn[13084]: [2026-12-17 17:04:01 +0000] [13084] [INFO] Using worker: sync
+Dec 17 17:04:01 RspsG15 gunicorn[13090]: [2026-12-17 17:04:01 +0000] [13090] [INFO] Booting worker with pid: 13090
+Dec 17 17:04:01 RspsG15 gunicorn[13091]: [2026-12-17 17:04:01 +0000] [13091] [INFO] Booting worker with pid: 13091
+Dec 17 17:04:12 RspsG15 gunicorn[13091]: 127.0.0.1 - - [17/Dec/2026:17:04:12 +0000] "GET /health HTTP/1.1" 200 55 "-" "curl/8.5.0"
+
+== Documentation and repository checks ==
+.gitignore:6:!.env.example	configs/.env.example
+.gitignore:8:!docs/command-outputs.log	docs/command-outputs.log
+PASS docs whitespace, shell syntax, Python compilation
+## No commits yet on main
+?? .gitignore
+?? README.md
+?? app/
+?? configs/
+?? docs/
+?? scripts/
+
+== Final health check after recovery ==
+2026-12-17T17:06:07+00:00 PASS systemd webapp.service active
+2026-12-17T17:06:07+00:00 PASS systemd nginx.service active
+2026-12-17T17:06:07+00:00 PASS systemd ssh.service active
+2026-12-17T17:06:07+00:00 PASS systemd cron.service active
+{"app":"STDE202 DevOps Web Application","environment":"production","message":"Application is running","version":"1.0.0"}
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T17:06:07+00:00 PASS Nginx reverse proxy and application health endpoint
+LISTEN 0      2048        127.0.0.1:8000      0.0.0.0:*    users:(("gunicorn",pid=13091,fd=5),("gunicorn",pid=13090,fd=5),("gunicorn",pid=13084,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+LISTEN 0      4096          0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=144))                                                                                                                                                                                                                                                                                                                                                                                        
+LISTEN 0      511           0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=12705,fd=5),("nginx",pid=12704,fd=5),("nginx",pid=12703,fd=5),("nginx",pid=12702,fd=5),("nginx",pid=12701,fd=5),("nginx",pid=12699,fd=5),("nginx",pid=12698,fd=5),("nginx",pid=12696,fd=5),("nginx",pid=12694,fd=5),("nginx",pid=12693,fd=5),("nginx",pid=12692,fd=5),("nginx",pid=12691,fd=5),("nginx",pid=12690,fd=5),("nginx",pid=12689,fd=5),("nginx",pid=12688,fd=5),("nginx",pid=12686,fd=5),("nginx",pid=3422,fd=5))
+LISTEN 0      4096             [::]:22           [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=145))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T17:06:07+00:00 PASS expected TCP listeners are present
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+2026-12-17T17:06:07+00:00 PASS UFW allows configured web and SSH ports
+2026-12-17T17:06:07+00:00 PASS sshd syntax valid; password authentication disabled
+2026-12-17T17:06:09+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T17:06:09+00:00 PASS password-only SSH rejected
+2026-12-17T17:06:09+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T17:06:09+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-17T17:06:09+00:00 Verification complete
+
+== GitHub repository state ==
+{"defaultBranchRef":{"name":""},"name":"stde202-devops-webapp","url":"https://github.com/rsp45/stde202-devops-webapp","visibility":"PUBLIC"}
+
+== Working tree before Git workflow ==
+## No commits yet on main
+?? .gitignore
+?? README.md
+?? app/
+?? configs/
+?? docs/
+?? scripts/
+
+== Final UFW and SSH policy ==
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+port 22
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+kbdinteractiveauthentication no

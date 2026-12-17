@@ -1,0 +1,21 @@
+[Unit]
+Description=STDE202 Flask application served by Gunicorn
+After=network.target
+
+[Service]
+Type=simple
+User=webapp
+Group=webapp
+WorkingDirectory=/opt/webapp/app
+EnvironmentFile=/etc/webapp/.env
+ExecStart=/opt/webapp/venv/bin/gunicorn --workers ${GUNICORN_WORKERS} --bind ${APP_BIND_HOST}:${APP_PORT} --access-logfile - --error-logfile - wsgi:app
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/log/webapp
+
+[Install]
+WantedBy=multi-user.target
