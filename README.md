@@ -31,6 +31,7 @@ Provisioning is idempotent. Review `configs/.env.example` before changing the de
 
 ## Student
 
-Rudra Patel | Registration No. 2024SEPVUGP0037  
-DevOps 1 (STDE202), Vijaybhoomi School of Science and Technology  
-December 2026
+- **Student:** Rudra Patel
+- **Registration No.:** 2024SEPVUGP0037
+- **Course:** DevOps 1 (STDE202), Vijaybhoomi School of Science and Technology
+- **Date:** December 2026

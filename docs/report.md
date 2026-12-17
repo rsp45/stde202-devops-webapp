@@ -1,9 +1,11 @@
 # DevOps 1 (STDE202) End-Term Project Report
 
-**Student:** Rudra Patel  
-**Registration No.:** 2024SEPVUGP0037  
-**Course:** DevOps 1 (STDE202), Vijaybhoomi School of Science and Technology  
-**Date:** December 2026
+| Field | Value |
+|---|---|
+| Student | Rudra Patel |
+| Registration No. | 2024SEPVUGP0037 |
+| Course | DevOps 1 (STDE202), Vijaybhoomi School of Science and Technology |
+| Date | December 2026 |
 
 ## 1. Executive summary
 
