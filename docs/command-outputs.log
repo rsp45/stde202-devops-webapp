@@ -1135,3 +1135,41 @@ permitrootlogin no
 pubkeyauthentication yes
 passwordauthentication no
 kbdinteractiveauthentication no
+
+== Git conflict exercise transcript ==
+== Create first side of README conflict ==
+Switched to a new branch 'docs/readme-resolution'
+[docs/readme-resolution 3f9963d] Refine README deployment heading
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== Create competing README edit ==
+Switched to a new branch 'docs/readme-parallel'
+[docs/readme-parallel 3e2b9cc] Update README project heading
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== Merge competing edits and confirm conflict ==
+Switched to branch 'docs/readme-resolution'
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+Expected merge conflict, status=1
+1:<<<<<<< HEAD
+3:=======
+5:>>>>>>> docs/readme-parallel
+== Resolve conflict ==
+[docs/readme-resolution ff9b3a9] Resolve README merge conflict
+== Conflict exercise graph ==
+*   ff9b3a9 (HEAD -> docs/readme-resolution) Resolve README merge conflict
+|\  
+| * 3e2b9cc (docs/readme-parallel) Update README project heading
+* | 3f9963d Refine README deployment heading
+|/  
+* cd9c50f (origin/main, main) Build secure Flask deployment project
+== README resolution ==
+# STDE202 DevOps Web Application
+
+Production-style Flask deployment for the DevOps 1 (STDE202) end-term project.
+
+## Runtime
+
+- Ubuntu 24.04 LTS, systemd, Nginx, Gunicorn, and UFW
+- Flask serves `/` and `/health`; Gunicorn binds to the configured loopback address
+## docs/readme-resolution
