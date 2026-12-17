@@ -1,0 +1,112 @@
+@page {
+  size: A4;
+  margin: 18mm 18mm 20mm;
+
+  @bottom-right {
+    content: "STDE202 DevOps  |  Page " counter(page) " of " counter(pages);
+    color: #526174;
+    font: 8pt "Liberation Sans", Arial, sans-serif;
+  }
+}
+
+:root {
+  color: #182536;
+  font-family: "Liberation Sans", Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.43;
+}
+
+body {
+  margin: 0;
+}
+
+h1 {
+  color: #12385b;
+  font-size: 21pt;
+  line-height: 1.15;
+  margin: 0 0 12pt;
+}
+
+h2 {
+  border-bottom: 0.6pt solid #9aaabc;
+  color: #174c78;
+  font-size: 13.5pt;
+  line-height: 1.2;
+  margin: 15pt 0 6pt;
+  page-break-after: avoid;
+}
+
+h3 {
+  color: #245f89;
+  font-size: 11pt;
+  margin: 10pt 0 4pt;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 7pt;
+  orphans: 3;
+  widows: 3;
+}
+
+ul,
+ol {
+  margin: 3pt 0 8pt;
+  padding-left: 19pt;
+}
+
+li {
+  margin: 0 0 3pt;
+}
+
+table {
+  border-collapse: collapse;
+  font-size: 8.9pt;
+  margin: 6pt 0 10pt;
+  width: 100%;
+  page-break-inside: avoid;
+}
+
+th,
+td {
+  border: 0.5pt solid #aab6c2;
+  padding: 4pt 5pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #eaf0f5;
+  color: #12385b;
+}
+
+pre {
+  background: #f3f6f8;
+  border: 0.5pt solid #d5dde5;
+  font-size: 7.8pt;
+  line-height: 1.22;
+  margin: 5pt 0 9pt;
+  padding: 6pt;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  page-break-inside: avoid;
+}
+
+code {
+  color: #183b58;
+  font-family: "DejaVu Sans Mono", monospace;
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+blockquote {
+  border-left: 2pt solid #6c91ad;
+  color: #354b5e;
+  margin: 6pt 0;
+  padding: 2pt 9pt;
+}
+
+a {
+  color: #145a86;
+  text-decoration: none;
+}
