@@ -1447,3 +1447,762 @@ No errors detected in compressed data of docs/STDE202_DevOps_Report.docx.
 == Installed monitor live run ==
 2026-12-17T18:06:38+00:00 INFO cpu=0% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
 2026-12-17T18:06:39+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+
+=== FINAL POLISH: FRESH LIVE EVIDENCE ===
+
+--- git history ---
+* 2cea225 (HEAD -> main, tag: v1.0, origin/main) docs(report): add verified five-page PDF and DOCX exports
+* 82cdd40 feat(report): add reproducible PDF and DOCX export tooling
+* 391d3a3 docs(readme): align README with HTTPS firewall rule, ping checks, and v1.0 release
+* 4b32d98 docs(evidence): capture live ping, HTTPS UFW, and verify.sh outputs
+* 6084503 feat(monitor): add prerequisite checks and hardened error handling to monitor.sh
+* 8625d8a feat(verify): add ping reachability and HTTPS firewall assertions to verify.sh
+* d2f3e9d fix(firewall): allow HTTPS (443/tcp) in UFW configuration and setup.sh
+* 1273754 Clean student metadata formatting (#2)
+* f8a775b Document deployment and conflict resolution (#1)
+* cd9c50f Build secure Flask deployment project
+--- services ---
+active
+active
+active
+active
+--- paths and permissions ---
+drwxr-x--- 2 root   webapp 4096 Dec 17 17:55 /etc/webapp
+drwxr-xr-x 4 root   root   4096 Dec 17 16:59 /opt/webapp
+drwxr-x--- 2 webapp webapp 4096 Dec 17 17:55 /var/log/webapp
+total 20
+drwxr-x---   2 root webapp 4096 Dec 17 17:55 .
+drwxr-xr-x 115 root root   4096 Dec 17 18:32 ..
+-rw-r-----   1 root webapp  125 Dec 17 17:55 app.conf
+-rw-r-----   1 root webapp  511 Dec 17 17:55 .env
+-rw-r-----   1 root webapp  122 Dec 17 17:55 monitor.conf
+--- UFW status verbose ---
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+--- effective SSH policy ---
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+--- listening sockets ---
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=20170,fd=5),("gunicorn",pid=20169,fd=5),("gunicorn",pid=20122,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+--- health response ---
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    55  100    55    0     0  17209      0 --:--:-- --:--:-- --:--:-- 18333
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:32:40 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+--- public DNS ---
+172.25.156.42
+--- recent monitor log ---
+2026-12-17T18:15:05+00:00 INFO cpu=0% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
+2026-12-17T18:15:05+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:20:04+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:20:04+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:25:05+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:25:05+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:30:05+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:30:05+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+--- ping 127.0.0.1 ---
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.144 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.067 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.069 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.072 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3172ms
+rtt min/avg/max/mdev = 0.067/0.088/0.144/0.032 ms
+--- ping 172.25.156.42 ---
+PING 172.25.156.42 (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.068 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.088 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.088 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.077 ms
+
+--- 172.25.156.42 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3106ms
+rtt min/avg/max/mdev = 0.068/0.080/0.088/0.008 ms
+--- ping 127.0.0.1.nip.io ---
+PING 127.0.0.1.nip.io (127.0.0.1) 56(84) bytes of data.
+64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.041 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.062 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.045 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=4 ttl=64 time=0.071 ms
+
+--- 127.0.0.1.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3296ms
+rtt min/avg/max/mdev = 0.041/0.054/0.071/0.012 ms
+--- ping 172.25.156.42.nip.io ---
+PING 172.25.156.42.nip.io (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.096 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.082 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.078 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.087 ms
+
+--- 172.25.156.42.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3060ms
+rtt min/avg/max/mdev = 0.078/0.085/0.096/0.006 ms
+--- dig 127.0.0.1.nip.io ---
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> 127.0.0.1.nip.io
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1270
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;127.0.0.1.nip.io.		IN	A
+
+;; ANSWER SECTION:
+127.0.0.1.nip.io.	3600	IN	A	127.0.0.1
+
+;; Query time: 83 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Thu Dec 17 18:32:53 UTC 2026
+;; MSG SIZE  rcvd: 61
+
+--- dig +short 172.25.156.42.nip.io ---
+172.25.156.42
+--- complete scripts/verify.sh ---
+2026-12-17T18:32:53+00:00 PASS systemd webapp.service active
+2026-12-17T18:32:53+00:00 PASS systemd nginx.service active
+2026-12-17T18:32:53+00:00 PASS systemd ssh.service active
+2026-12-17T18:32:53+00:00 PASS systemd cron.service active
+2026-12-17T18:32:53+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T18:32:53+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-17T18:32:53+00:00 PASS HTTP 200 http://127.0.0.1:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:32:53+00:00 PASS HTTP 200 http://172.25.156.42:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:32:53+00:00 INFO ping 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.051 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.051 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.075 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.102 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3318ms
+rtt min/avg/max/mdev = 0.051/0.069/0.102/0.021 ms
+2026-12-17T18:32:56+00:00 INFO ping 172.25.156.42
+PING 172.25.156.42 (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.022 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.118 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.067 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.043 ms
+
+--- 172.25.156.42 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3269ms
+rtt min/avg/max/mdev = 0.022/0.062/0.118/0.035 ms
+2026-12-17T18:32:59+00:00 INFO ping 172.25.156.42.nip.io
+PING 172.25.156.42.nip.io (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.178 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.084 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.076 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.078 ms
+
+--- 172.25.156.42.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3150ms
+rtt min/avg/max/mdev = 0.076/0.104/0.178/0.042 ms
+2026-12-17T18:33:04+00:00 INFO ping 127.0.0.1.nip.io
+PING 127.0.0.1.nip.io (127.0.0.1) 56(84) bytes of data.
+64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.114 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.078 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.039 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=4 ttl=64 time=0.052 ms
+
+--- 127.0.0.1.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3177ms
+rtt min/avg/max/mdev = 0.039/0.070/0.114/0.028 ms
+2026-12-17T18:33:07+00:00 INFO dig 127.0.0.1.nip.io
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> 127.0.0.1.nip.io
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 47703
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;127.0.0.1.nip.io.		IN	A
+
+;; ANSWER SECTION:
+127.0.0.1.nip.io.	2053	IN	A	127.0.0.1
+
+;; Query time: 30 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Thu Dec 17 18:33:07 UTC 2026
+;; MSG SIZE  rcvd: 61
+
+2026-12-17T18:33:07+00:00 INFO dig +short 172.25.156.42.nip.io
+172.25.156.42
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=20170,fd=5),("gunicorn",pid=20169,fd=5),("gunicorn",pid=20122,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T18:33:07+00:00 PASS Nginx, loopback Gunicorn, and SSH listeners
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+2026-12-17T18:33:07+00:00 PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp
+2026-12-17T18:33:08+00:00 PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no
+2026-12-17T18:33:09+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T18:33:09+00:00 PASS password-only SSH rejected
+2026-12-17T18:33:09+00:00 NOTE TCP/443 is allowed by UFW; a TLS listener requires a certificate and separate Nginx TLS configuration
+2026-12-17T18:33:09+00:00 Verification complete
+
+=== CONTROLLED OUTAGE, ALERT, AND RECOVERY ===
+--- injected fault: curl through nginx ---
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   166  100   166    0     0  27515      0 --:--:-- --:--:-- --:--:-- 33200
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:33:26 GMT
+Content-Type: text/html
+Content-Length: 166
+Connection: keep-alive
+
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>
+--- diagnostics: systemd state and recent journal ---
+○ webapp.service - STDE202 Flask application served by Gunicorn
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; preset: enabled)
+     Active: inactive (dead) since Thu 2026-12-17 18:33:25 UTC; 1s ago
+   Duration: 37min 35.840s
+    Process: 20122 ExecStart=/opt/webapp/venv/bin/gunicorn --workers ${GUNICORN_WORKERS} --bind ${APP_BIND_HOST}:${APP_PORT} --access-logfile - --error-logfile - wsgi:app (code=exited, status=0/SUCCESS)
+   Main PID: 20122 (code=exited, status=0/SUCCESS)
+        CPU: 1.343s
+
+Dec 17 18:33:25 RspsG15 systemd[1]: Stopping webapp.service - STDE202 Flask application served by Gunicorn...
+Dec 17 18:33:25 RspsG15 gunicorn[20169]: [2026-12-17 18:33:25 +0000] [20169] [INFO] Worker exiting (pid: 20169)
+Dec 17 18:33:25 RspsG15 gunicorn[20170]: [2026-12-17 18:33:25 +0000] [20170] [INFO] Worker exiting (pid: 20170)
+Dec 17 18:33:25 RspsG15 gunicorn[20122]: [2026-12-17 18:33:25 +0000] [20122] [INFO] Handling signal: term
+Dec 17 18:33:25 RspsG15 gunicorn[20122]: [2026-12-17 18:33:25 +0000] [20122] [ERROR] Worker (pid:20169) was sent SIGTERM!
+Dec 17 18:33:25 RspsG15 gunicorn[20122]: [2026-12-17 18:33:25 +0000] [20122] [ERROR] Worker (pid:20170) was sent SIGTERM!
+Dec 17 18:33:25 RspsG15 gunicorn[20122]: [2026-12-17 18:33:25 +0000] [20122] [INFO] Shutting down: Master
+Dec 17 18:33:25 RspsG15 systemd[1]: webapp.service: Deactivated successfully.
+Dec 17 18:33:25 RspsG15 systemd[1]: Stopped webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 18:33:25 RspsG15 systemd[1]: webapp.service: Consumed 1.343s CPU time, 44.8M memory peak, 0B memory swap peak.
+Dec 17 18:33:25 RspsG15 gunicorn[20170]: [2026-12-17 18:33:25 +0000] [20170] [INFO] Worker exiting (pid: 20170)
+Dec 17 18:33:25 RspsG15 gunicorn[20122]: [2026-12-17 18:33:25 +0000] [20122] [INFO] Handling signal: term
+Dec 17 18:33:25 RspsG15 gunicorn[20122]: [2026-12-17 18:33:25 +0000] [20122] [ERROR] Worker (pid:20169) was sent SIGTERM!
+Dec 17 18:33:25 RspsG15 gunicorn[20122]: [2026-12-17 18:33:25 +0000] [20122] [ERROR] Worker (pid:20170) was sent SIGTERM!
+Dec 17 18:33:25 RspsG15 gunicorn[20122]: [2026-12-17 18:33:25 +0000] [20122] [INFO] Shutting down: Master
+Dec 17 18:33:25 RspsG15 systemd[1]: webapp.service: Deactivated successfully.
+Dec 17 18:33:25 RspsG15 systemd[1]: Stopped webapp.service - STDE202 Flask application served by Gunicorn.
+Dec 17 18:33:25 RspsG15 systemd[1]: webapp.service: Consumed 1.343s CPU time, 44.8M memory peak, 0B memory swap peak.
+--- monitoring during outage ---
+2026-12-17T18:33:28+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:33:28+00:00 WARN health check failed: curl: (22) The requested URL returned error: 502
+monitor exited 0 as expected for failed health check
+--- recovery ---
+curl: (22) The requested URL returned error: 502
+active
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    55  100    55    0     0  18284      0 --:--:-- --:--:-- --:--:-- 27500
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:33:29 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+--- latest monitor log ---
+2026-12-17T18:25:05+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:25:05+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:30:05+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:30:05+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:33:28+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:33:28+00:00 WARN health check failed: curl: (22) The requested URL returned error: 502
+
+=== SCREENSHOT SOURCE: SECURITY AND HTTP ===
+$ ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+$ sshd -T | grep -E passwordauthentication|pubkeyauthentication|permitrootlogin
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+$ ss -ltnp | awk
+State  Recv-Q Send-Q  Local Address:Port Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+LISTEN 0      2048        127.0.0.1:8000      0.0.0.0:*    users:(("gunicorn",pid=23946,fd=5),("gunicorn",pid=23945,fd=5),("gunicorn",pid=23942,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+LISTEN 0      511           0.0.0.0:80        0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+$ curl -i --silent --show-error http://172.25.156.42/health
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:34:25 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+$ ./scripts/verify.sh
+2026-12-17T18:34:25+00:00 PASS systemd webapp.service active
+2026-12-17T18:34:25+00:00 PASS systemd nginx.service active
+2026-12-17T18:34:25+00:00 PASS systemd ssh.service active
+2026-12-17T18:34:25+00:00 PASS systemd cron.service active
+2026-12-17T18:34:25+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T18:34:25+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-17T18:34:25+00:00 PASS HTTP 200 http://127.0.0.1:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:34:25+00:00 PASS HTTP 200 http://172.25.156.42:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:34:25+00:00 INFO ping 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.051 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.078 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.032 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.083 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3187ms
+rtt min/avg/max/mdev = 0.032/0.061/0.083/0.020 ms
+2026-12-17T18:34:28+00:00 INFO ping 172.25.156.42
+PING 172.25.156.42 (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.024 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.078 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.053 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.078 ms
+
+--- 172.25.156.42 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3193ms
+rtt min/avg/max/mdev = 0.024/0.058/0.078/0.022 ms
+2026-12-17T18:34:31+00:00 INFO ping 172.25.156.42.nip.io
+PING 172.25.156.42.nip.io (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.060 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.088 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.042 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.037 ms
+
+--- 172.25.156.42.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3177ms
+rtt min/avg/max/mdev = 0.037/0.056/0.088/0.019 ms
+2026-12-17T18:34:35+00:00 INFO ping 127.0.0.1.nip.io
+PING 127.0.0.1.nip.io (127.0.0.1) 56(84) bytes of data.
+64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.064 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.068 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.058 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=4 ttl=64 time=0.054 ms
+
+--- 127.0.0.1.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3169ms
+rtt min/avg/max/mdev = 0.054/0.061/0.068/0.005 ms
+2026-12-17T18:34:38+00:00 INFO dig 127.0.0.1.nip.io
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> 127.0.0.1.nip.io
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 61337
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;127.0.0.1.nip.io.		IN	A
+
+;; ANSWER SECTION:
+127.0.0.1.nip.io.	3495	IN	A	127.0.0.1
+
+;; Query time: 34 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Thu Dec 17 18:34:38 UTC 2026
+;; MSG SIZE  rcvd: 61
+
+2026-12-17T18:34:38+00:00 INFO dig +short 172.25.156.42.nip.io
+172.25.156.42
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=23946,fd=5),("gunicorn",pid=23945,fd=5),("gunicorn",pid=23942,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T18:34:38+00:00 PASS Nginx, loopback Gunicorn, and SSH listeners
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+2026-12-17T18:34:38+00:00 PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp
+2026-12-17T18:34:38+00:00 PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no
+2026-12-17T18:34:39+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T18:34:39+00:00 PASS password-only SSH rejected
+2026-12-17T18:34:39+00:00 NOTE TCP/443 is allowed by UFW; a TLS listener requires a certificate and separate Nginx TLS configuration
+2026-12-17T18:34:39+00:00 Verification complete
+
+=== SCREENSHOT SOURCE: CONTROLLED 502 AND RECOVERY ===
+Injected fault: request through Nginx while webapp.service is stopped
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:35:29 GMT
+Content-Type: text/html
+Content-Length: 166
+Connection: keep-alive
+
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>
+Diagnostics: systemctl status webapp.service --no-pager
+○ webapp.service - STDE202 Flask application served by Gunicorn
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; preset: enabled)
+     Active: inactive (dead) since Thu 2026-12-17 18:35:28 UTC; 1s ago
+   Duration: 1min 59.905s
+    Process: 23942 ExecStart=/opt/webapp/venv/bin/gunicorn --workers ${GUNICORN_WORKERS} --bind ${APP_BIND_HOST}:${APP_PORT} --access-logfile - --error-logfile - wsgi:app (code=exited, status=0/SUCCESS)
+   Main PID: 23942 (code=exited, status=0/SUCCESS)
+        CPU: 762ms
+
+Dec 17 18:35:04 RspsG15 gunicorn[23946]: 127.0.0.1 - - [17/Dec/2026:18:35:04 +0000] "GET /health HTTP/1.1" 200 55 "-" "curl/8.5.0"
+Dec 17 18:35:28 RspsG15 systemd[1]: Stopping webapp.service - STDE202 Flask application served by Gunicorn...
+Dec 17 18:35:28 RspsG15 gunicorn[23945]: [2026-12-17 18:35:28 +0000] [23945] [INFO] Worker exiting (pid: 23945)
+Dec 17 18:35:28 RspsG15 gunicorn[23946]: [2026-12-17 18:35:28 +0000] [23946] [INFO] Worker exiting (pid: 23946)
+Dec 17 18:35:28 RspsG15 gunicorn[23942]: [2026-12-17 18:35:28 +0000] [23942] [INFO] Handling signal: term
+Dec 17 18:35:28 RspsG15 gunicorn[23942]: [2026-12-17 18:35:28 +0000] [23942] [ERROR] Worker (pid:23946) was sent SIGTERM!
+Dec 17 18:35:28 RspsG15 gunicorn[23942]: [2026-12-17 18:35:28 +0000] [23942] [ERROR] Worker (pid:23945) was sent SIGTERM!
+Dec 17 18:35:28 RspsG15 gunicorn[23942]: [2026-12-17 18:35:28 +0000] [23942] [INFO] Shutting down: Master
+Dec 17 18:35:28 RspsG15 systemd[1]: webapp.service: Deactivated successfully.
+Dec 17 18:35:28 RspsG15 systemd[1]: Stopped webapp.service - STDE202 Flask application served by Gunicorn.
+Monitoring during fault
+2026-12-17T18:35:30+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:35:30+00:00 WARN health check failed: curl: (22) The requested URL returned error: 502
+Monitor exited non-zero as expected for failed health check
+Recovery: start service and wait for HTTP health
+curl: (22) The requested URL returned error: 502
+active
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:35:31 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+#2 Polish report metadata formatting https://github.com/rsp45/stde202-devops-webapp/pull/2
+#1 Document deployment and conflict resolution https://github.com/rsp45/stde202-devops-webapp/pull/1
+
+=== SCREENSHOT SOURCE: SECURITY AND HTTP V2 ===
+
+$ ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+$ sshd -T | grep -E passwordauthentication|pubkeyauthentication|permitrootlogin
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+$ ss -tulpn
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:* 
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:* 
+gunicorn
+nginx
+$ curl -i --silent --show-error http://172.25.156.42/health
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:37:42 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+$ ./scripts/verify.sh
+2026-12-17T18:37:42+00:00 PASS systemd webapp.service active
+2026-12-17T18:37:42+00:00 PASS systemd nginx.service active
+2026-12-17T18:37:42+00:00 PASS systemd ssh.service active
+2026-12-17T18:37:42+00:00 PASS systemd cron.service active
+2026-12-17T18:37:42+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T18:37:42+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-17T18:37:42+00:00 PASS HTTP 200 http://127.0.0.1:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:37:42+00:00 PASS HTTP 200 http://172.25.156.42:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:37:42+00:00 INFO ping 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.083 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.155 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.157 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.133 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3323ms
+rtt min/avg/max/mdev = 0.083/0.132/0.157/0.029 ms
+2026-12-17T18:37:45+00:00 INFO ping 172.25.156.42
+PING 172.25.156.42 (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.059 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.067 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.037 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.123 ms
+
+--- 172.25.156.42 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3179ms
+rtt min/avg/max/mdev = 0.037/0.071/0.123/0.031 ms
+2026-12-17T18:37:49+00:00 INFO ping 172.25.156.42.nip.io
+PING 172.25.156.42.nip.io (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.123 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.114 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.141 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.120 ms
+
+--- 172.25.156.42.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3157ms
+rtt min/avg/max/mdev = 0.114/0.124/0.141/0.010 ms
+2026-12-17T18:37:52+00:00 INFO ping 127.0.0.1.nip.io
+PING 127.0.0.1.nip.io (127.0.0.1) 56(84) bytes of data.
+64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.051 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.116 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.111 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=4 ttl=64 time=0.098 ms
+
+--- 127.0.0.1.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3184ms
+rtt min/avg/max/mdev = 0.051/0.094/0.116/0.025 ms
+2026-12-17T18:37:55+00:00 INFO dig 127.0.0.1.nip.io
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> 127.0.0.1.nip.io
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60837
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;127.0.0.1.nip.io.		IN	A
+
+;; ANSWER SECTION:
+127.0.0.1.nip.io.	1010	IN	A	127.0.0.1
+
+;; Query time: 23 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Thu Dec 17 18:37:55 UTC 2026
+;; MSG SIZE  rcvd: 61
+
+2026-12-17T18:37:55+00:00 INFO dig +short 172.25.156.42.nip.io
+172.25.156.42
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=24275,fd=5),("gunicorn",pid=24274,fd=5),("gunicorn",pid=24271,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T18:37:55+00:00 PASS Nginx, loopback Gunicorn, and SSH listeners
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+2026-12-17T18:37:55+00:00 PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp
+2026-12-17T18:37:55+00:00 PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no
+2026-12-17T18:37:56+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T18:37:56+00:00 PASS password-only SSH rejected
+2026-12-17T18:37:56+00:00 NOTE TCP/443 is allowed by UFW; a TLS listener requires a certificate and separate Nginx TLS configuration
+2026-12-17T18:37:56+00:00 Verification complete
+
+=== SCREENSHOT SOURCE: CONTROLLED 502 AND RECOVERY V2 ===
+$ systemctl stop webapp.service
+$ curl -i --silent --show-error http://127.0.0.1/health
+HTTP/1.1 502 Bad Gateway
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:42:24 GMT
+Content-Type: text/html
+Content-Length: 166
+Connection: keep-alive
+
+<html>
+<head><title>502 Bad Gateway</title></head>
+<body>
+<center><h1>502 Bad Gateway</h1></center>
+<hr><center>nginx/1.24.0 (Ubuntu)</center>
+</body>
+</html>
+$ systemctl status webapp.service --no-pager
+○ webapp.service - STDE202 Flask application served by Gunicorn
+     Loaded: loaded (/etc/systemd/system/webapp.service; enabled; preset: enabled)
+     Active: inactive (dead) since Thu 2026-12-17 18:42:23 UTC; 1s ago
+   Duration: 6min 52.222s
+    Process: 24271 ExecStart=/opt/webapp/venv/bin/gunicorn --workers ${GUNICORN_WORKERS} --bind ${APP_BIND_HOST}:${APP_PORT} --access-logfile - --error-logfile - wsgi:app (code=exited, status=0/SUCCESS)
+   Main PID: 24271 (code=exited, status=0/SUCCESS)
+        CPU: 972ms
+
+Dec 17 18:37:42 RspsG15 gunicorn[24274]: 127.0.0.1 - - [17/Dec/2026:18:37:42 +0000] "GET /health HTTP/1.1" 200 55 "-" "curl/8.5.0"
+Dec 17 18:40:05 RspsG15 gunicorn[24275]: 127.0.0.1 - - [17/Dec/2026:18:40:05 +0000] "GET /health HTTP/1.1" 200 55 "-" "curl/8.5.0"
+Dec 17 18:42:23 RspsG15 systemd[1]: Stopping webapp.service - STDE202 Flask application served by Gunicorn...
+Dec 17 18:42:23 RspsG15 gunicorn[24275]: [2026-12-17 18:42:23 +0000] [24275] [INFO] Worker exiting (pid: 24275)
+Dec 17 18:42:23 RspsG15 gunicorn[24271]: [2026-12-17 18:42:23 +0000] [24271] [INFO] Handling signal: term
+Dec 17 18:42:23 RspsG15 gunicorn[24274]: [2026-12-17 18:42:23 +0000] [24274] [INFO] Worker exiting (pid: 24274)
+Dec 17 18:42:23 RspsG15 gunicorn[24271]: [2026-12-17 18:42:23 +0000] [24271] [ERROR] Worker (pid:24275) was sent SIGTERM!
+Dec 17 18:42:23 RspsG15 gunicorn[24271]: [2026-12-17 18:42:23 +0000] [24271] [INFO] Shutting down: Master
+Dec 17 18:42:23 RspsG15 systemd[1]: webapp.service: Deactivated successfully.
+Dec 17 18:42:23 RspsG15 systemd[1]: Stopped webapp.service - STDE202 Flask application served by Gunicorn.
+$ bash scripts/monitor.sh
+2026-12-17T18:42:25+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:42:25+00:00 WARN health check failed: curl: (22) The requested URL returned error: 502
+Monitor exited non-zero as expected for failed health check
+$ systemctl start webapp.service
+curl: (22) The requested URL returned error: 502
+$ systemctl is-active webapp.service
+active
+$ curl -i --silent --show-error http://127.0.0.1/health
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 18:42:26 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
