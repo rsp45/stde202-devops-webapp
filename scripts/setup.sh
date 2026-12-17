@@ -55,8 +55,9 @@ set +a
 : "${MONITOR_INTERVAL_MINUTES:?MONITOR_INTERVAL_MINUTES is required}"
 : "${NGINX_PORT:?NGINX_PORT is required}"
 : "${SSH_PORT:?SSH_PORT is required}"
+: "${HTTPS_PORT:?HTTPS_PORT is required}"
 
-for port_value in "$APP_PORT" "$NGINX_PORT" "$SSH_PORT"; do
+for port_value in "$APP_PORT" "$NGINX_PORT" "$SSH_PORT" "$HTTPS_PORT"; do
     [[ $port_value =~ ^[0-9]{1,5}$ ]] && (( port_value >= 1 && port_value <= 65535 )) || die "invalid port value in /etc/webapp/.env: $port_value"
 done
 [[ $APP_BIND_HOST =~ ^127\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$ ]] || die "APP_BIND_HOST must be an IPv4 loopback address"
@@ -96,6 +97,7 @@ password_auth=$(sshd -T | awk '$1 == "passwordauthentication" { value = $2 } END
 
 ufw allow "${SSH_PORT}/tcp"
 ufw allow "${NGINX_PORT}/tcp"
+ufw allow "${HTTPS_PORT}/tcp"
 ufw default deny incoming
 ufw default allow outgoing
 ufw --force enable
