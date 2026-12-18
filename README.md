@@ -17,33 +17,35 @@ Inbound traffic defaults to deny; outbound traffic is allowed. Only SSH, HTTP, a
 
 ## Provision and verify
 
-From a fresh Ubuntu 24.04 VM after cloning this repository:
+Use an Ubuntu 24.04 VM with systemd, internet access, and a non-root administrator with sudo. From your own computer, sign in with your SSH key first. Keep that session open while provisioning. The administrator's public key must be in their standard `~/.ssh/authorized_keys` file.
+
+From the cloned repository on the VM, run:
 
 ```bash
 sudo bash scripts/setup.sh
 sudo bash scripts/verify.sh
 ```
 
-Provisioning is idempotent. Review `configs/.env.example` before changing the deployment settings. Never commit `/etc/webapp/.env` or credentials.
+Setup uses the user who invoked sudo. From a root console, set `ADMIN_USER` to the enrolled administrator. The script uses the installed firewall backend. The example DNS setting `auto` builds a nip.io name from the machine's current IPv4 address. Set a specific name in `/etc/webapp/.env` if needed. DNS checks require a resolver that permits these records.
+
+Open a second SSH session from your own computer with your key before closing the first session. Check password-only access with `ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password USER@HOST` and confirm it is rejected. The private key stays on your computer. Setup preserves the live environment file and existing application and monitor logs on reruns.
 
 ## Verification
 
-Run `sudo bash scripts/verify.sh` after deployment. It checks `curl` HTTP status, `ss` listeners, UFW rules, effective SSH policy, `ping -c 4` reachability, and DNS with `dig`. Use `sudo bash scripts/verify.sh` because the live deployment configuration is protected. `bash scripts/monitor.sh --check` validates monitor dependencies and configuration without running a sample.
+Run `sudo bash scripts/verify.sh` after deployment. It checks `curl` HTTP status, `ss` listeners, UFW rules, effective SSH policy, `ping -c 4` reachability, and DNS with `dig`. Use `sudo bash scripts/verify.sh` because the live deployment configuration is protected. `sudo -u webapp /usr/local/bin/webapp-monitor --check` validates monitor dependencies and configuration without running a sample.
 
 ## Report export
 
-Install Pandoc, WeasyPrint, and Poppler utilities, then run `bash scripts/export-report.sh`. The script writes `docs/STDE202_DevOps_Report.pdf` and `docs/STDE202_DevOps_Report.docx`; `pdfinfo` confirms the PDF page count. The expected report length is four to six pages.
+Install Pandoc, WeasyPrint, Poppler utilities, and Python Matplotlib. Run `python3 scripts/generate-visuals.py` to rebuild the architecture, metrics, and terminal evidence from `docs/command-outputs.log`, then run `bash scripts/export-report.sh`. The export writes `docs/STDE202_DevOps_Report.pdf` and `docs/STDE202_DevOps_Report.docx`, embeds the figures in both formats, and checks the five-page PDF with `pdfinfo`.
 
 ## Release
 
-After deployment and documentation checks pass, create an annotated release tag and push it with `main`:
-
-```bash
-git tag -a v1.0 -m "STDE202 DevOps project v1.0"
-git push origin main v1.0
-```
+The [original v1.0 tag](https://github.com/rsp45/stde202-devops-webapp/tree/v1.0) records the first release. The [submission tag](https://github.com/rsp45/stde202-devops-webapp/tree/v1.1) includes the corrected provisioning scripts and the illustrated report.
 
 ## Project documentation
+
+- [Five-page PDF report](docs/STDE202_DevOps_Report.pdf)
+- [Word report](docs/STDE202_DevOps_Report.docx)
 
 - [Architecture](docs/architecture.md)
 - [Troubleshooting exercise](docs/troubleshooting.md)

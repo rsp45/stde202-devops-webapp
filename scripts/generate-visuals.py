@@ -145,7 +145,7 @@ def draw_architecture() -> None:
         ax.add_patch(arrow)
 
     ax.text(2.90, 2.77, "172.25.156.42", ha="center", color=GRAY, fontsize=8)
- 
+
     config_box = FancyBboxPatch(
         (0.62, 0.72), 5.18, 1.28,
         boxstyle="round,pad=0.06,rounding_size=0.12",
@@ -246,7 +246,7 @@ def draw_terminal_card(filename: str, title: str, subtitle: str,
                        lines: list[tuple[str, str]]) -> None:
     display_lines: list[tuple[str, str]] = []
     for content, color in lines:
-        wrapped = textwrap.wrap(content, width=88, break_long_words=False,
+        wrapped = textwrap.wrap(content, width=78, break_long_words=True,
                                 break_on_hyphens=False) or [""]
         display_lines.extend((line, color) for line in wrapped)
     fig_height = max(3.25, 0.22 * len(display_lines) + 0.95)
@@ -321,7 +321,7 @@ def make_terminal_cards(transcript: str) -> None:
         find_last_line(security, r"^\d{4}-\d\d-\d\dT\S+ Verification complete$"),
     ]
     command_ufw = find_last_line(security, r"^\$ ufw status verbose$")
-    command_sshd = find_last_line(security, r"^\$ sshd -T \| grep -E passwordauthentication\|pubkeyauthentication\|permitrootlogin$")
+    command_sshd = find_last_line(security, r'^\$ sshd -T \| grep -E "passwordauthentication\|pubkeyauthentication\|permitrootlogin"$')
     command_ss = find_last_line(security, r"^\$ ss -tulpn$")
     command_curl = find_last_line(security, r"^\$ curl -i --silent --show-error http://172\.25\.156\.42/health$")
     command_verify = find_last_line(security, r"^\$ \.\/scripts\/verify\.sh$")
@@ -350,7 +350,7 @@ def make_terminal_cards(transcript: str) -> None:
     outage = transcript.rsplit("=== SCREENSHOT SOURCE: CONTROLLED 502 AND RECOVERY V2 ===", 1)
     if len(outage) != 2:
         fail("controlled outage screenshot source block is missing")
-    outage_text = outage[1]
+    outage_text = outage[1].split("\n===", 1)[0]
     inactive = find_last_line(outage_text, r"^\s*Active: inactive \(dead\).*$").strip()
     warning = find_last_line(outage_text, r"^\d{4}-\d\d-\d\dT\S+ WARN health check failed:.*$")
     monitor_info = find_last_line(outage_text, r"^\d{4}-\d\d-\d\dT\S+ INFO cpu=.*$")
