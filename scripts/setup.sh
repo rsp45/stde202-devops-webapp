@@ -64,20 +64,29 @@ done
 [[ $GUNICORN_WORKERS =~ ^[1-9][0-9]*$ ]] || die "GUNICORN_WORKERS must be a positive integer"
 [[ $MONITOR_INTERVAL_MINUTES =~ ^[1-9][0-9]?$ ]] && (( MONITOR_INTERVAL_MINUTES <= 59 )) || die "MONITOR_INTERVAL_MINUTES must be between 1 and 59"
 
-install -d -o root -g root -m 0755 "$(dirname "$SETUP_LOG_PATH")"
+# Older installations kept the provisioning log in a service-writable directory.
+if [[ $SETUP_LOG_PATH == /var/log/webapp/provision.log ]]; then
+    SETUP_LOG_PATH=/var/log/webapp-setup/provision.log
+fi
+[[ $(dirname "$SETUP_LOG_PATH") == /var/log/webapp-setup ]] || die "use /var/log/webapp-setup for the provisioning log"
+install -d -o root -g root -m 0750 /var/log/webapp-setup
 touch "$SETUP_LOG_PATH"
 chmod 0640 "$SETUP_LOG_PATH"
 exec > >(tee -a "$SETUP_LOG_PATH") 2>&1
+for log_path in "$APP_LOG_PATH" "$MONITOR_LOG_PATH"; do
+    runuser -u webapp -- touch "$log_path"
+    runuser -u webapp -- chmod 0640 "$log_path"
+done
 log "Provisioning from $REPO_ROOT"
 
 install -o webapp -g webapp -m 0644 "$REPO_ROOT/app/app.py" /opt/webapp/app/app.py
 install -o webapp -g webapp -m 0644 "$REPO_ROOT/app/wsgi.py" /opt/webapp/app/wsgi.py
 install -o webapp -g webapp -m 0644 "$REPO_ROOT/app/requirements.txt" /opt/webapp/app/requirements.txt
-python3 -m venv /opt/webapp/venv
-/opt/webapp/venv/bin/pip install --upgrade pip
-/opt/webapp/venv/bin/pip install -r /opt/webapp/app/requirements.txt
-chown -R webapp:webapp /opt/webapp/venv
-install -o webapp -g webapp -m 0644 "$REPO_ROOT/configs/webapp.service" /etc/systemd/system/webapp.service
+install -d -o webapp -g webapp -m 0750 /opt/webapp/venv
+runuser -u webapp -- python3 -m venv /opt/webapp/venv
+runuser -u webapp -- /opt/webapp/venv/bin/pip install --upgrade pip
+runuser -u webapp -- /opt/webapp/venv/bin/pip install -r /opt/webapp/app/requirements.txt
+install -o root -g root -m 0644 "$REPO_ROOT/configs/webapp.service" /etc/systemd/system/webapp.service
 
 nginx_config=$(mktemp)
 sed -e "s/__NGINX_PORT__/${NGINX_PORT}/g" -e "s/__APP_BIND_HOST__/${APP_BIND_HOST}/g" -e "s/__APP_PORT__/${APP_PORT}/g" "$REPO_ROOT/configs/nginx-webapp.conf" > "$nginx_config"
@@ -141,13 +150,6 @@ cat > /etc/cron.d/webapp-monitor <<CRON
 */${MONITOR_INTERVAL_MINUTES} * * * * webapp /usr/local/bin/webapp-monitor
 CRON
 chmod 0644 /etc/cron.d/webapp-monitor
-chown webapp:webapp /var/log/webapp
-chmod 0750 /var/log/webapp
-for log_path in "$APP_LOG_PATH" "$MONITOR_LOG_PATH"; do
-    install -o webapp -g webapp -m 0640 /dev/null "$log_path"
-done
-chown root:root "$SETUP_LOG_PATH"
-chmod 0640 "$SETUP_LOG_PATH"
 systemctl restart cron.service
 
 systemctl is-active --quiet ssh.service || die "ssh.service is not active after reload"
