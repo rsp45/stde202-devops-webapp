@@ -40,17 +40,17 @@ Install Pandoc, WeasyPrint, Poppler utilities, and Python Matplotlib. Run `pytho
 
 ## Release
 
-The [original v1.0 tag](https://github.com/rsp45/stde202-devops-webapp/tree/v1.0) records the first release. The [submission tag](https://github.com/rsp45/stde202-devops-webapp/tree/v1.1) includes the corrected provisioning scripts and the illustrated report.
+The [v1.0 release](https://github.com/rsp45/stde202-devops-webapp/releases/tag/v1.0) records the initial deployment release. The [v1.1 release](https://github.com/rsp45/stde202-devops-webapp/releases/tag/v1.1) includes the corrected provisioning scripts, clean-VM validation, and the illustrated report (PDF and DOCX assets attached).
 
 ## Project documentation
 
-- [Five-page PDF report](docs/STDE202_DevOps_Report.pdf)
-- [Word report](docs/STDE202_DevOps_Report.docx)
+- [Six-page illustrated PDF report](docs/STDE202_DevOps_Report.pdf)
+- [Illustrated Word report (DOCX)](docs/STDE202_DevOps_Report.docx)
 
 - [Architecture](docs/architecture.md)
 - [Troubleshooting exercise](docs/troubleshooting.md)
-- [Merge conflict exercise](docs/merge-conflict.md)
-- [End-term report](docs/report.md)
+- [Merge conflict exercise](docs/merge-conflict.md) (PRs `#1`–`#4` were squash-merged; inspect the original two-parent conflict commit via `git fetch origin refs/pull/1/head:pr-1 && git show ff9b3a9`)
+- [End-term report source](docs/report.md)
 - [Captured command outputs](docs/command-outputs.log)
 
 ## Student
