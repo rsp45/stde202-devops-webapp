@@ -2,37 +2,22 @@
 
 ## Request and operations flow
 
-```text
-Client
-  |
-  | HTTP on the configured Nginx port
-  v
-Nginx reverse proxy
-  |
-  | loopback only: configured bind host and app port
-  v
-Gunicorn systemd service (webapp user)
-  |
-  v
-Flask: / and /health
-
-UFW: permits configured SSH and Nginx ports
-SSH: ED25519 key authentication; password authentication disabled
-cron -> webapp-monitor -> resource thresholds, /health, timestamped log
-```
+![System architecture and request path](assets/architecture.png)
 
 ```mermaid
-flowchart TD
-    Client -->|HTTP| UFW
-    UFW --> Nginx
-    Nginx -->|loopback| Gunicorn
-    Gunicorn --> Flask
-    Flask --> Root[/ and /health]
-    Cron --> Monitor[monitor.sh]
-    Monitor --> Proc[CPU, RAM, disk]
+flowchart LR
+    Client[Client / Browser] --> DNS[nip.io DNS]
+    DNS -->|IPv4 address| Client
+    Client -->|TCP port 80| UFW[UFW: allow 22, 80, 443]
+    UFW --> Nginx[Nginx reverse proxy :80]
+    Nginx -->|127.0.0.1:8000| Gunicorn[Gunicorn, systemd, webapp]
+    Gunicorn --> Flask[Flask: / and /health]
+    Config[/etc/webapp config/] --> Gunicorn
+    Config --> Monitor[monitor.sh]
+    Cron[Cron, 5 min] --> Monitor
+    Monitor --> Log[/var/log/webapp/monitor.log]
     Monitor --> Health[/health]
-    Monitor --> Log[monitor log]
-    SSHClient -->|key only| SSH[sshd]
+    SSHClient[Admin client] -->|ED25519 key| SSH[sshd]
 ```
 
 ## Components
@@ -42,10 +27,14 @@ flowchart TD
 | Flask | Returns application metadata and a health response | `/etc/webapp/app.conf`, `/etc/webapp/.env` |
 | Gunicorn | Runs Flask as the unprivileged `webapp` account | `configs/webapp.service` |
 | Nginx | Reverse proxies HTTP to the loopback-only Gunicorn listener | `configs/nginx-webapp.conf`; rendered from `.env` |
-| UFW | Allows the configured SSH and HTTP listener ports | Provisioning rules; `iptables-legacy` backend |
+| UFW | Allows SSH TCP/22, HTTP TCP/80, and HTTPS TCP/443 | Provisioning rules using the host backend |
 | OpenSSH | Allows key authentication and rejects password authentication | `configs/sshd-hardening.conf` |
 | Monitor | Checks CPU, RAM, root filesystem, and `/health` | `.env`, `/etc/webapp/monitor.conf` |
-| cron | Runs the monitor at the configured interval | `/etc/cron.d/webapp-monitor` |
-| systemd | Starts and restarts the app, Nginx, SSH, and cron | `webapp.service` and OS service units |
+| cron | Runs the monitor every five minutes | `/etc/cron.d/webapp-monitor` |
+| systemd | Starts and restarts application and operating system services | `webapp.service` and OS service units |
 
-Application secrets are not required for this demo. The live environment file is host-local and excluded from Git. Gunicorn binds only to loopback; external HTTP traffic enters through Nginx and UFW.
+The firewall defaults to deny inbound traffic and allow outbound traffic. TCP/443
+is permitted for HTTPS readiness, but this WSL deployment has no TLS certificate
+or Nginx TLS listener. Application secrets are not required for this demo. The
+live environment file is host-local and excluded from Git. Gunicorn binds only
+to loopback; external HTTP traffic enters through Nginx and UFW.

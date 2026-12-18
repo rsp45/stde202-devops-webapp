@@ -7,3 +7,7 @@ __pycache__/
 *.log
 !docs/command-outputs.log
 .DS_Store
+*.key
+*.pem
+id_rsa
+id_ed25519

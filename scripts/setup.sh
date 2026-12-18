@@ -21,14 +21,14 @@ REPO_ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 log "Installing Ubuntu runtime and administration packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update
-apt-get install -y python3-venv python3-pip nginx openssh-server ufw dnsutils cron curl
+apt-get install -y python3-venv python3-pip nginx openssh-server ufw dnsutils cron curl iputils-ping
 
 for command_name in python3 ssh sshd ssh-keygen nginx ufw curl dig runuser iptables grep awk sed mktemp tee dirname chmod chown useradd; do require_command "$command_name"; done
-[[ -s /home/rudra/.ssh/authorized_keys ]] || die "authorized_keys is missing or empty; refusing SSH hardening"
-ssh-keygen -lf /home/rudra/.ssh/authorized_keys >/dev/null || die "authorized_keys did not parse as a valid public key file"
-
-iptables_version=$(iptables --version)
-[[ $iptables_version == *legacy* ]] || die "iptables-legacy is required for this WSL2 UFW deployment"
+admin_user=${ADMIN_USER:-${SUDO_USER:-}}
+[[ -n $admin_user && $admin_user != root ]] || die "set ADMIN_USER to the non-root SSH administrator"
+admin_home=$(getent passwd "$admin_user" | cut -d: -f6)
+[[ -n $admin_home ]] || die "administrator account does not exist"
+ssh-keygen -lf "$admin_home/.ssh/authorized_keys" >/dev/null || die "enroll the administrator public key before setup"
 id webapp >/dev/null 2>&1 || useradd --system --home-dir /opt/webapp --shell /usr/sbin/nologin webapp
 install -d -o webapp -g webapp -m 0750 /opt/webapp/app /var/log/webapp
 install -d -o root -g webapp -m 0750 /etc/webapp
@@ -98,7 +98,7 @@ nginx -t
 
 ssh_config=$(mktemp)
 sed -e "s/__SSH_PORT__/${SSH_PORT}/g" "$REPO_ROOT/configs/sshd-hardening.conf" > "$ssh_config"
-install -o root -g root -m 0600 "$ssh_config" /etc/ssh/sshd_config.d/99-hardening.conf
+install -o root -g root -m 0600 "$ssh_config" /etc/ssh/sshd_config.d/00-webapp-hardening.conf
 rm -f "$ssh_config"
 sshd -t
 password_auth=$(sshd -T | awk '$1 == "passwordauthentication" { value = $2 } END { print value }')
@@ -123,27 +123,8 @@ systemctl is-active --quiet nginx.service || die "nginx.service is not active af
 systemctl is-active --quiet cron.service || die "cron.service is not active after start"
 
 log "Reloading SSH only after authorized key and sshd syntax checks passed"
+systemctl enable --now ssh.service
 systemctl reload ssh.service
-if [[ $SSH_PORT -eq 22 ]]; then
-    key_login=$(runuser -u rudra -- ssh -o BatchMode=yes -o ConnectTimeout=5 rudra@127.0.0.1 whoami 2>&1) || die "key-based SSH verification failed: $key_login"
-else
-    key_login=$(runuser -u rudra -- ssh -p "$SSH_PORT" -o BatchMode=yes -o ConnectTimeout=5 rudra@127.0.0.1 whoami 2>&1) || die "key-based SSH verification failed: $key_login"
-fi
-[[ $key_login == rudra ]] || die "SSH key login returned unexpected identity: $key_login"
-log "SSH key login verified: $key_login"
-if [[ $SSH_PORT -eq 22 ]]; then
-    if password_result=$(runuser -u rudra -- ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password -o BatchMode=yes -o ConnectTimeout=5 rudra@127.0.0.1 2>&1); then
-        die "password-only SSH unexpectedly succeeded"
-    else
-        ssh_status=$?
-        printf '%s\n' "$password_result"
-        [[ $password_result == *"Permission denied"* ]] || die "password-only SSH failed for an unexpected reason (exit $ssh_status)"
-        log "Password-only SSH correctly rejected"
-    fi
-else
-    log "SSH port differs from 22; password rejection will be verified by scripts/verify.sh with configured port"
-fi
-
 install -o root -g root -m 0755 "$REPO_ROOT/scripts/monitor.sh" /usr/local/bin/webapp-monitor
 install -o root -g root -m 0755 "$REPO_ROOT/scripts/verify.sh" /usr/local/bin/webapp-verify
 cat > /etc/cron.d/webapp-monitor <<CRON

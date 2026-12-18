@@ -18,15 +18,19 @@ CSS="$REPO_ROOT/docs/report.css"
 PDF="$REPO_ROOT/docs/STDE202_DevOps_Report.pdf"
 DOCX="$REPO_ROOT/docs/STDE202_DevOps_Report.docx"
 [[ -r "$REPORT" ]] || { log "ERROR report source is missing: $REPORT" >&2; exit 1; }
+[[ -s "$REPO_ROOT/docs/app-screenshot.png" ]] || { log "ERROR app screenshot missing" >&2; exit 1; }
 [[ -r "$CSS" ]] || { log "ERROR print stylesheet is missing: $CSS" >&2; exit 1; }
-HTML=$(mktemp --suffix=.html)
+for asset in architecture.png metrics-chart.png term-verify.png term-troubleshoot.png; do
+    [[ -s "$REPO_ROOT/docs/assets/$asset" ]] || { log "ERROR required report asset missing: $asset" >&2; exit 1; }
+done
+HTML=$(mktemp "$REPO_ROOT/docs/.report.XXXXXX.html")
 cleanup() { rm -f "$HTML"; }
 trap cleanup EXIT
 
-log "Generating report PDF and DOCX"
-pandoc "$REPORT" --from=gfm --to=html5 --standalone --metadata title="DevOps 1 (STDE202) End-Term Project Report" --css "$CSS" --output "$HTML"
+log "Generating report PDF and DOCX with docs resource paths"
+pandoc "$REPORT" --from=gfm --to=html5 --standalone --resource-path="$REPO_ROOT/docs" --metadata title="DevOps 1 (STDE202) End-Term Project Report" --css "$CSS" --output "$HTML"
 weasyprint "$HTML" "$PDF"
-pandoc "$REPORT" --from=gfm --to=docx --output "$DOCX"
+pandoc "$REPORT" --from=gfm --to=docx --lua-filter="$REPO_ROOT/scripts/report-layout.lua" --resource-path="$REPO_ROOT/docs" --output "$DOCX"
 
 pdfinfo "$PDF"
 page_count=$(pdfinfo "$PDF" | awk '$1 == "Pages:" { value = $2 } END { print value }')

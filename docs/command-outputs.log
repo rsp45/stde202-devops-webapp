@@ -2206,3 +2206,932 @@ X-Frame-Options: DENY
 Referrer-Policy: no-referrer
 
 {"app":"STDE202 DevOps Web Application","status":"ok"}
+
+=== HISTORY BEFORE FINAL REPORT COMMIT ===
+* c2a7cfb docs: generate evidence-based report visuals
+* 2cea225 docs(report): add verified five-page PDF and DOCX exports
+* 82cdd40 feat(report): add reproducible PDF and DOCX export tooling
+* 391d3a3 docs(readme): align README with HTTPS firewall rule, ping checks, and v1.0 release
+* 4b32d98 docs(evidence): capture live ping, HTTPS UFW, and verify.sh outputs
+* 6084503 feat(monitor): add prerequisite checks and hardened error handling to monitor.sh
+* 8625d8a feat(verify): add ping reachability and HTTPS firewall assertions to verify.sh
+* d2f3e9d fix(firewall): allow HTTPS (443/tcp) in UFW configuration and setup.sh
+* 1273754 Clean student metadata formatting (#2)
+* f8a775b Document deployment and conflict resolution (#1)
+* cd9c50f Build secure Flask deployment project
+first-parent commit count: 11
+
+=== MERGED PULL REQUESTS ===
+#2 Polish report metadata formatting https://github.com/rsp45/stde202-devops-webapp/pull/2
+#1 Document deployment and conflict resolution https://github.com/rsp45/stde202-devops-webapp/pull/1
+
+=== COMPACT GIT HISTORY FOR REPORT ===
+
+$ git --no-pager log --graph --oneline --decorate=no --format=%h %<(75,trunc)%s -n 11
+* c2a7cfb docs: generate evidence-based report visuals                               
+* 2cea225 docs(report): add verified five-page PDF and DOCX exports                  
+* 82cdd40 feat(report): add reproducible PDF and DOCX export tooling                 
+* 391d3a3 docs(readme): align README with HTTPS firewall rule, ping checks, and v1...
+* 4b32d98 docs(evidence): capture live ping, HTTPS UFW, and verify.sh outputs        
+* 6084503 feat(monitor): add prerequisite checks and hardened error handling to mon..
+* 8625d8a feat(verify): add ping reachability and HTTPS firewall assertions to veri..
+* d2f3e9d fix(firewall): allow HTTPS (443/tcp) in UFW configuration and setup.sh     
+* 1273754 Clean student metadata formatting (#2)                                     
+* f8a775b Document deployment and conflict resolution (#1)                           
+* cd9c50f Build secure Flask deployment project                                      
+
+=== FINAL HEALTHY MONITOR SAMPLE ===
+2026-12-17T18:53:43+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:53:43+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+
+=== FINAL SMOKE VERIFICATION ===
+2026-12-17T18:53:43+00:00 PASS systemd webapp.service active
+2026-12-17T18:53:43+00:00 PASS systemd nginx.service active
+2026-12-17T18:53:43+00:00 PASS systemd ssh.service active
+2026-12-17T18:53:43+00:00 PASS systemd cron.service active
+2026-12-17T18:53:43+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T18:53:43+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-17T18:53:43+00:00 PASS HTTP 200 http://127.0.0.1:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:53:43+00:00 PASS HTTP 200 http://172.25.156.42:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:53:43+00:00 INFO ping 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.158 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.083 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.077 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.149 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3189ms
+rtt min/avg/max/mdev = 0.077/0.116/0.158/0.036 ms
+2026-12-17T18:53:47+00:00 INFO ping 172.25.156.42
+PING 172.25.156.42 (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.073 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.083 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.086 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.083 ms
+
+--- 172.25.156.42 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3199ms
+rtt min/avg/max/mdev = 0.073/0.081/0.086/0.005 ms
+2026-12-17T18:53:50+00:00 INFO ping 172.25.156.42.nip.io
+PING 172.25.156.42.nip.io (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.019 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.074 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.223 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.119 ms
+
+--- 172.25.156.42.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3164ms
+rtt min/avg/max/mdev = 0.019/0.108/0.223/0.074 ms
+2026-12-17T18:53:53+00:00 INFO ping 127.0.0.1.nip.io
+PING 127.0.0.1.nip.io (127.0.0.1) 56(84) bytes of data.
+64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.337 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.051 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.075 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=4 ttl=64 time=0.067 ms
+
+--- 127.0.0.1.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3209ms
+rtt min/avg/max/mdev = 0.051/0.132/0.337/0.118 ms
+2026-12-17T18:53:56+00:00 INFO dig 127.0.0.1.nip.io
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> 127.0.0.1.nip.io
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 3709
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;127.0.0.1.nip.io.		IN	A
+
+;; ANSWER SECTION:
+127.0.0.1.nip.io.	2337	IN	A	127.0.0.1
+
+;; Query time: 49 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Thu Dec 17 18:53:56 UTC 2026
+;; MSG SIZE  rcvd: 61
+
+2026-12-17T18:53:56+00:00 INFO dig +short 172.25.156.42.nip.io
+172.25.156.42
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=24654,fd=5),("gunicorn",pid=24653,fd=5),("gunicorn",pid=24650,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T18:53:56+00:00 PASS Nginx, loopback Gunicorn, and SSH listeners
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+2026-12-17T18:53:57+00:00 PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp
+2026-12-17T18:53:57+00:00 PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no
+2026-12-17T18:53:59+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T18:53:59+00:00 PASS password-only SSH rejected
+2026-12-17T18:53:59+00:00 NOTE TCP/443 is allowed by UFW; a TLS listener requires a certificate and separate Nginx TLS configuration
+2026-12-17T18:53:59+00:00 Verification complete
+
+=== FINAL MONITOR LOG TAIL ===
+2026-12-17T18:45:05+00:00 INFO cpu=1% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
+2026-12-17T18:45:05+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:50:05+00:00 INFO cpu=0% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
+2026-12-17T18:50:05+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:53:43+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T18:53:43+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T18:55:23+00:00 Generating report PDF and DOCX with docs resource paths
+WARNING: Ignored `gap: min(4vw, 1.5em)` at 4:32, unknown property.
+WARNING: Ignored `overflow-x: auto` at 5:28, unknown property.
+Title:           DevOps 1 (STDE202) End-Term Project Report
+Creator:         pandoc
+Producer:        WeasyPrint 61.1
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           5
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       967752 bytes
+Optimized:       no
+PDF version:     1.7
+2026-12-17T18:55:33+00:00 PASS report export: PDF has 5 pages; PDF and DOCX are ready
+
+=== FINAL PDF URL ANNOTATIONS ===
+Page  Type          URL
+   1  Annotation    https://github.com/rsp45/stde202-devops-webapp
+   1  Annotation    https://github.com/rsp45/stde202-devops-webapp/tree/v1.0
+   4  Annotation    https://github.com/rsp45/stde202-devops-webapp/pull/1
+   4  Annotation    https://github.com/rsp45/stde202-devops-webapp/pull/2
+   4  Annotation    https://github.com/rsp45/stde202-devops-webapp/pull/2
+   5  Annotation    file:///home/rudra/stde202-devops/docs/STDE202_DevOps_Report.pdf
+   5  Annotation    file:///home/rudra/stde202-devops/docs/STDE202_DevOps_Report.docx
+
+=== FINAL PDF DESTINATIONS ===
+Page  Destination                 Name
+   1 [ XYZ   43  394 null      ] "architecture"
+   1 [ XYZ   43  799 null      ] "devops-1-stde202-end-term-project"
+   1 [ XYZ   43  482 null      ] "environment"
+   1 [ XYZ   43  584 null      ] "executive-summary"
+   1 [ XYZ   43  799 null      ] "title-block-header"
+   2 [ XYZ   43  799 null      ] "http-lifecycle"
+   2 [ XYZ   43  569 null      ] "security-and-network"
+   3 [ XYZ   43  380 null      ] "monitoring-and-metrics"
+   4 [ XYZ   43  346 null      ] "git-workflow"
+   4 [ XYZ   43  799 null      ] "troubleshooting"
+   5 [ XYZ   43  621 null      ] "conclusion"
+   5 [ XYZ   43  799 null      ] "export-validation"
+
+=== FINAL DOCX INTEGRITY ===
+Archive:  docs/STDE202_DevOps_Report.docx
+    testing: [Content_Types].xml      OK
+    testing: _rels/.rels              OK
+    testing: word/document.xml        OK
+    testing: word/_rels/document.xml.rels   OK
+    testing: word/_rels/footnotes.xml.rels   OK
+    testing: word/numbering.xml       OK
+    testing: word/styles.xml          OK
+    testing: word/footnotes.xml       OK
+    testing: word/comments.xml        OK
+    testing: docProps/core.xml        OK
+    testing: docProps/app.xml         OK
+    testing: docProps/custom.xml      OK
+    testing: word/theme/theme1.xml    OK
+    testing: word/fontTable.xml       OK
+    testing: word/settings.xml        OK
+    testing: word/webSettings.xml     OK
+    testing: word/media/rId24.png     OK
+    testing: word/media/rId33.png     OK
+    testing: word/media/rId37.png     OK
+    testing: word/media/rId29.png     OK
+No errors detected in compressed data of docs/STDE202_DevOps_Report.docx.
+
+=== DOCX EMBEDDED IMAGE COUNT ===
+4
+2026-12-17T18:56:01+00:00 Generating report PDF and DOCX with docs resource paths
+WARNING: Ignored `gap: min(4vw, 1.5em)` at 4:32, unknown property.
+WARNING: Ignored `overflow-x: auto` at 5:28, unknown property.
+Title:           DevOps 1 (STDE202) End-Term Project Report
+Creator:         pandoc
+Producer:        WeasyPrint 61.1
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           5
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       967699 bytes
+Optimized:       no
+PDF version:     1.7
+2026-12-17T18:56:09+00:00 PASS report export: PDF has 5 pages; PDF and DOCX are ready
+
+=== SCREENSHOT SOURCE: VALID SSH COMMAND ===
+$ sshd -T | grep -E "passwordauthentication|pubkeyauthentication|permitrootlogin"
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+
+=== FINAL LIVE EVIDENCE CAPTURE ===
+2026-12-17T19:09:11+00:00
+
+$ ls -ld /opt/webapp /etc/webapp /var/log/webapp
+drwxr-x--- 2 root   webapp 4096 Dec 17 17:55 /etc/webapp
+drwxr-xr-x 4 root   root   4096 Dec 17 16:59 /opt/webapp
+drwxr-x--- 2 webapp webapp 4096 Dec 17 17:55 /var/log/webapp
+
+$ ls -la /etc/webapp
+total 20
+drwxr-x---   2 root webapp 4096 Dec 17 17:55 .
+drwxr-xr-x 115 root root   4096 Dec 17 19:09 ..
+-rw-r-----   1 root webapp  125 Dec 17 17:55 app.conf
+-rw-r-----   1 root webapp  511 Dec 17 17:55 .env
+-rw-r-----   1 root webapp  122 Dec 17 17:55 monitor.conf
+
+$ systemctl is-active webapp nginx ssh cron
+active
+active
+active
+active
+
+$ bash scripts/monitor.sh
+2026-12-17T19:09:12+00:00 INFO cpu=0% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
+2026-12-17T19:09:12+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+
+$ tail -n 4 /var/log/webapp/monitor.log
+2026-12-17T19:05:05+00:00 INFO cpu=0% threshold=80% ram=7% threshold=85% disk=1% threshold=85%
+2026-12-17T19:05:05+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T19:09:12+00:00 INFO cpu=0% threshold=80% ram=8% threshold=85% disk=1% threshold=85%
+2026-12-17T19:09:12+00:00 INFO health=ok response={"app":"STDE202 DevOps Web Application","status":"ok"}
+
+$ curl -i http://172.25.156.42/health
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    55  100    55    0     0  11122      0 --:--:-- --:--:-- --:--:-- 13750
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 19:09:12 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+
+$ dig +short 172.25.156.42.nip.io
+172.25.156.42
+
+$ ./scripts/verify.sh
+2026-12-17T19:09:12+00:00 PASS systemd webapp.service active
+2026-12-17T19:09:12+00:00 PASS systemd nginx.service active
+2026-12-17T19:09:12+00:00 PASS systemd ssh.service active
+2026-12-17T19:09:12+00:00 PASS systemd cron.service active
+2026-12-17T19:09:12+00:00 PASS DNS 172.25.156.42.nip.io -> 172.25.156.42
+2026-12-17T19:09:12+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-17T19:09:12+00:00 PASS HTTP 200 http://127.0.0.1:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T19:09:12+00:00 PASS HTTP 200 http://172.25.156.42:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T19:09:12+00:00 INFO ping 127.0.0.1
+PING 127.0.0.1 (127.0.0.1) 56(84) bytes of data.
+64 bytes from 127.0.0.1: icmp_seq=1 ttl=64 time=0.046 ms
+64 bytes from 127.0.0.1: icmp_seq=2 ttl=64 time=0.069 ms
+64 bytes from 127.0.0.1: icmp_seq=3 ttl=64 time=0.069 ms
+64 bytes from 127.0.0.1: icmp_seq=4 ttl=64 time=0.040 ms
+
+--- 127.0.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3220ms
+rtt min/avg/max/mdev = 0.040/0.056/0.069/0.013 ms
+2026-12-17T19:09:17+00:00 INFO ping 172.25.156.42
+PING 172.25.156.42 (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.056 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.081 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.080 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.079 ms
+
+--- 172.25.156.42 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3208ms
+rtt min/avg/max/mdev = 0.056/0.074/0.081/0.010 ms
+2026-12-17T19:09:20+00:00 INFO ping 172.25.156.42.nip.io
+PING 172.25.156.42.nip.io (172.25.156.42) 56(84) bytes of data.
+64 bytes from 172.25.156.42: icmp_seq=1 ttl=64 time=0.064 ms
+64 bytes from 172.25.156.42: icmp_seq=2 ttl=64 time=0.100 ms
+64 bytes from 172.25.156.42: icmp_seq=3 ttl=64 time=0.082 ms
+64 bytes from 172.25.156.42: icmp_seq=4 ttl=64 time=0.143 ms
+
+--- 172.25.156.42.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3184ms
+rtt min/avg/max/mdev = 0.064/0.097/0.143/0.029 ms
+2026-12-17T19:09:23+00:00 INFO ping 127.0.0.1.nip.io
+PING 127.0.0.1.nip.io (127.0.0.1) 56(84) bytes of data.
+64 bytes from localhost (127.0.0.1): icmp_seq=1 ttl=64 time=0.218 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=2 ttl=64 time=0.054 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=3 ttl=64 time=0.081 ms
+64 bytes from localhost (127.0.0.1): icmp_seq=4 ttl=64 time=0.075 ms
+
+--- 127.0.0.1.nip.io ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3210ms
+rtt min/avg/max/mdev = 0.054/0.107/0.218/0.064 ms
+2026-12-17T19:09:26+00:00 INFO dig 127.0.0.1.nip.io
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> 127.0.0.1.nip.io
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1264
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 512
+;; QUESTION SECTION:
+;127.0.0.1.nip.io.		IN	A
+
+;; ANSWER SECTION:
+127.0.0.1.nip.io.	3600	IN	A	127.0.0.1
+
+;; Query time: 95 msec
+;; SERVER: 10.255.255.254#53(10.255.255.254) (UDP)
+;; WHEN: Thu Dec 17 19:09:26 UTC 2026
+;; MSG SIZE  rcvd: 61
+
+2026-12-17T19:09:26+00:00 INFO dig +short 172.25.156.42.nip.io
+172.25.156.42
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=24654,fd=5),("gunicorn",pid=24653,fd=5),("gunicorn",pid=24650,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+2026-12-17T19:09:27+00:00 PASS Nginx, loopback Gunicorn, and SSH listeners
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+2026-12-17T19:09:27+00:00 PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp
+2026-12-17T19:09:27+00:00 PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no
+2026-12-17T19:09:28+00:00 PASS SSH key login: rudra
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+rudra@127.0.0.1: Permission denied (publickey).
+2026-12-17T19:09:28+00:00 PASS password-only SSH rejected
+2026-12-17T19:09:28+00:00 NOTE TCP/443 is allowed by UFW; a TLS listener requires a certificate and separate Nginx TLS configuration
+2026-12-17T19:09:28+00:00 Verification complete
+
+$ git log --graph --oneline --decorate -n 15
+fatal: detected dubious ownership in repository at '/home/rudra/stde202-devops'
+To add an exception for this directory, call:
+
+	git config --global --add safe.directory /home/rudra/stde202-devops
+
+$ gh pr list --state merged
+To get started with GitHub CLI, please run:  gh auth login
+Alternatively, populate the GH_TOKEN environment variable with a GitHub API authentication token.
+
+=== FINAL SECURITY COMMAND OUTPUTS ===
+
+$ ss -tulpn
+Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=24654,fd=5),("gunicorn",pid=24653,fd=5),("gunicorn",pid=24650,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+tcp   LISTEN 0      511           0.0.0.0:80         0.0.0.0:*    users:(("nginx",pid=20278,fd=5),("nginx",pid=20277,fd=5),("nginx",pid=20276,fd=5),("nginx",pid=20275,fd=5),("nginx",pid=20274,fd=5),("nginx",pid=20273,fd=5),("nginx",pid=20272,fd=5),("nginx",pid=20270,fd=5),("nginx",pid=20269,fd=5),("nginx",pid=20268,fd=5),("nginx",pid=20267,fd=5),("nginx",pid=20266,fd=5),("nginx",pid=20265,fd=5),("nginx",pid=20264,fd=5),("nginx",pid=20263,fd=5),("nginx",pid=20260,fd=5),("nginx",pid=3422,fd=5))
+tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+
+$ ufw status verbose
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+80/tcp                     ALLOW IN    Anywhere                  
+443/tcp                    ALLOW IN    Anywhere                  
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+
+
+$ sshd -T | grep -E passwordauthentication|pubkeyauthentication|permitrootlogin
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+
+$ curl -i --silent --show-error http://172.25.156.42/health
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 19:10:04 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+
+$ dig +short 172.25.156.42.nip.io
+172.25.156.42
+
+=== FINAL REPOSITORY HISTORY ===
+$ git rev-list --count main
+11
+
+$ git log --graph --oneline --decorate -n 15
+* c2a7cfb (HEAD -> main, origin/main) docs: generate evidence-based report visuals
+* 2cea225 (tag: v1.0) docs(report): add verified five-page PDF and DOCX exports
+* 82cdd40 feat(report): add reproducible PDF and DOCX export tooling
+* 391d3a3 docs(readme): align README with HTTPS firewall rule, ping checks, and v1.0 release
+* 4b32d98 docs(evidence): capture live ping, HTTPS UFW, and verify.sh outputs
+* 6084503 feat(monitor): add prerequisite checks and hardened error handling to monitor.sh
+* 8625d8a feat(verify): add ping reachability and HTTPS firewall assertions to verify.sh
+* d2f3e9d fix(firewall): allow HTTPS (443/tcp) in UFW configuration and setup.sh
+* 1273754 Clean student metadata formatting (#2)
+* f8a775b Document deployment and conflict resolution (#1)
+* cd9c50f Build secure Flask deployment project
+
+$ git cat-file -t v1.0
+tag
+
+$ git show-ref --tags v1.0
+b3deef99a6667d0e7fd4cf1e0cc3cc48dfa6f9d1 refs/tags/v1.0
+
+$ gh pr list --state merged
+[{"number":2,"state":"MERGED","title":"Polish report metadata formatting","url":"https://github.com/rsp45/stde202-devops-webapp/pull/2"},{"number":1,"state":"MERGED","title":"Document deployment and conflict resolution","url":"https://github.com/rsp45/stde202-devops-webapp/pull/1"}]
+2026-12-17T19:16:41+00:00 Generating report PDF and DOCX with docs resource paths
+WARNING: Ignored `gap: min(4vw, 1.5em)` at 4:32, unknown property.
+WARNING: Ignored `overflow-x: auto` at 5:28, unknown property.
+Title:           DevOps 1 (STDE202) End-Term Project Report
+Creator:         pandoc
+Producer:        WeasyPrint 61.1
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           5
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       968078 bytes
+Optimized:       no
+PDF version:     1.7
+2026-12-17T19:16:48+00:00 PASS report export: PDF has 5 pages; PDF and DOCX are ready
+
+=== EXACT COMMANDS FOR VERIFICATION CARD ===
+$ sshd -T | grep -E "passwordauthentication|pubkeyauthentication|permitrootlogin"
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication no
+
+$ curl -i --silent --show-error http://172.25.156.42/health
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Thu, 17 Dec 2026 19:18:03 GMT
+Content-Type: application/json
+Content-Length: 55
+Connection: keep-alive
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+
+{"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-17T19:18:24+00:00 Generating report PDF and DOCX with docs resource paths
+WARNING: Ignored `gap: min(4vw, 1.5em)` at 4:32, unknown property.
+WARNING: Ignored `overflow-x: auto` at 5:28, unknown property.
+Title:           DevOps 1 (STDE202) End-Term Project Report
+Creator:         pandoc
+Producer:        WeasyPrint 61.1
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           5
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       968081 bytes
+Optimized:       no
+PDF version:     1.7
+2026-12-17T19:18:33+00:00 PASS report export: PDF has 5 pages; PDF and DOCX are ready
+2026-12-17T19:20:03+00:00 Generating report PDF and DOCX with docs resource paths
+WARNING: Ignored `gap: min(4vw, 1.5em)` at 4:32, unknown property.
+WARNING: Ignored `overflow-x: auto` at 5:28, unknown property.
+Title:           DevOps 1 (STDE202) End-Term Project Report
+Creator:         pandoc
+Producer:        WeasyPrint 61.1
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           5
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       968071 bytes
+Optimized:       no
+PDF version:     1.7
+2026-12-17T19:20:14+00:00 PASS report export: PDF has 5 pages; PDF and DOCX are ready
+2026-12-17T19:21:43+00:00 Generating report PDF and DOCX with docs resource paths
+WARNING: Ignored `gap: min(4vw, 1.5em)` at 4:32, unknown property.
+WARNING: Ignored `overflow-x: auto` at 5:28, unknown property.
+Title:           DevOps 1 (STDE202) End-Term Project Report
+Creator:         pandoc
+Producer:        WeasyPrint 61.1
+Custom Metadata: no
+Metadata Stream: no
+Tagged:          no
+UserProperties:  no
+Suspects:        no
+Form:            none
+JavaScript:      no
+Pages:           5
+Encrypted:       no
+Page size:       595.276 x 841.89 pts (A4)
+Page rot:        0
+File size:       968117 bytes
+Optimized:       no
+PDF version:     1.7
+2026-12-17T19:21:50+00:00 PASS report export: PDF has 5 pages; PDF and DOCX are ready
+
+=== FINAL REPORT VALIDATION ===
+Pages:           5
+Page size:       595.276 x 841.89 pts (A4)
+
+PDF destinations:
+Page  Destination                 Name
+   1 [ XYZ   43  394 null      ] "architecture"
+   1 [ XYZ   43  799 null      ] "devops-1-stde202-end-term-project"
+   1 [ XYZ   43  482 null      ] "environment"
+   1 [ XYZ   43  584 null      ] "executive-summary"
+   1 [ XYZ   43  799 null      ] "title-block-header"
+   2 [ XYZ   43  799 null      ] "http-lifecycle"
+   2 [ XYZ   43  569 null      ] "security-and-network"
+   3 [ XYZ   43  352 null      ] "monitoring-and-metrics"
+   4 [ XYZ   43  306 null      ] "git-workflow"
+   4 [ XYZ   43  759 null      ] "troubleshooting"
+   5 [ XYZ   43  539 null      ] "conclusion"
+   5 [ XYZ   43  718 null      ] "export-validation"
+
+PDF URL annotations:
+Page  Type          URL
+   1  Annotation    https://github.com/rsp45/stde202-devops-webapp
+   1  Annotation    https://github.com/rsp45/stde202-devops-webapp/tree/v1.0
+   5  Annotation    https://github.com/rsp45/stde202-devops-webapp/pull/1
+   5  Annotation    https://github.com/rsp45/stde202-devops-webapp/pull/2
+   5  Annotation    https://github.com/rsp45/stde202-devops-webapp/pull/2
+
+DOCX archive integrity:
+Archive:  docs/STDE202_DevOps_Report.docx
+    testing: [Content_Types].xml      OK
+    testing: _rels/.rels              OK
+    testing: word/document.xml        OK
+    testing: word/_rels/document.xml.rels   OK
+    testing: word/_rels/footnotes.xml.rels   OK
+    testing: word/numbering.xml       OK
+    testing: word/styles.xml          OK
+    testing: word/footnotes.xml       OK
+    testing: word/comments.xml        OK
+    testing: docProps/core.xml        OK
+    testing: docProps/app.xml         OK
+    testing: docProps/custom.xml      OK
+    testing: word/theme/theme1.xml    OK
+    testing: word/fontTable.xml       OK
+    testing: word/settings.xml        OK
+    testing: word/webSettings.xml     OK
+    testing: word/media/rId24.png     OK
+    testing: word/media/rId33.png     OK
+    testing: word/media/rId37.png     OK
+    testing: word/media/rId29.png     OK
+No errors detected in compressed data of docs/STDE202_DevOps_Report.docx.
+Embedded image count: 4
+
+Source checks:
+docs/command-outputs.log:2231: trailing whitespace.
++* c2a7cfb docs: generate evidence-based report visuals                               
+docs/command-outputs.log:2232: trailing whitespace.
++* 2cea225 docs(report): add verified five-page PDF and DOCX exports                  
+docs/command-outputs.log:2233: trailing whitespace.
++* 82cdd40 feat(report): add reproducible PDF and DOCX export tooling                 
+docs/command-outputs.log:2235: trailing whitespace.
++* 4b32d98 docs(evidence): capture live ping, HTTPS UFW, and verify.sh outputs        
+docs/command-outputs.log:2238: trailing whitespace.
++* d2f3e9d fix(firewall): allow HTTPS (443/tcp) in UFW configuration and setup.sh     
+docs/command-outputs.log:2239: trailing whitespace.
++* 1273754 Clean student metadata formatting (#2)                                     
+docs/command-outputs.log:2240: trailing whitespace.
++* f8a775b Document deployment and conflict resolution (#1)                           
+docs/command-outputs.log:2241: trailing whitespace.
++* cd9c50f Build secure Flask deployment project                                      
+docs/command-outputs.log:2319: trailing whitespace.
++Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2320: trailing whitespace.
++udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2321: trailing whitespace.
++udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2322: trailing whitespace.
++udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2323: trailing whitespace.
++udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2324: trailing whitespace.
++udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2325: trailing whitespace.
++udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2326: trailing whitespace.
++udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2327: trailing whitespace.
++udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2328: trailing whitespace.
++udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2329: trailing whitespace.
++tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2330: trailing whitespace.
++tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=24654,fd=5),("gunicorn",pid=24653,fd=5),("gunicorn",pid=24650,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+docs/command-outputs.log:2331: trailing whitespace.
++tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+docs/command-outputs.log:2333: trailing whitespace.
++tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+docs/command-outputs.log:2334: trailing whitespace.
++tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2335: trailing whitespace.
++tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2336: trailing whitespace.
++tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+docs/command-outputs.log:2345: trailing whitespace.
++22/tcp                     ALLOW IN    Anywhere                  
+docs/command-outputs.log:2346: trailing whitespace.
++80/tcp                     ALLOW IN    Anywhere                  
+docs/command-outputs.log:2347: trailing whitespace.
++443/tcp                    ALLOW IN    Anywhere                  
+docs/command-outputs.log:2348: trailing whitespace.
++22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2349: trailing whitespace.
++80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2350: trailing whitespace.
++443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2355: trailing whitespace.
++Pseudo-terminal will not be allocated because stdin is not a terminal.
+docs/command-outputs.log:2356: trailing whitespace.
++rudra@127.0.0.1: Permission denied (publickey).
+docs/command-outputs.log:2505: trailing whitespace.
++HTTP/1.1 200 OK
+docs/command-outputs.log:2506: trailing whitespace.
++Server: nginx/1.24.0 (Ubuntu)
+docs/command-outputs.log:2507: trailing whitespace.
++Date: Thu, 17 Dec 2026 19:09:12 GMT
+docs/command-outputs.log:2508: trailing whitespace.
++Content-Type: application/json
+docs/command-outputs.log:2509: trailing whitespace.
++Content-Length: 55
+docs/command-outputs.log:2510: trailing whitespace.
++Connection: keep-alive
+docs/command-outputs.log:2511: trailing whitespace.
++X-Content-Type-Options: nosniff
+docs/command-outputs.log:2512: trailing whitespace.
++X-Frame-Options: DENY
+docs/command-outputs.log:2513: trailing whitespace.
++Referrer-Policy: no-referrer
+docs/command-outputs.log:2514: trailing whitespace.
++
+docs/command-outputs.log:2592: trailing whitespace.
++Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2593: trailing whitespace.
++udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2594: trailing whitespace.
++udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2595: trailing whitespace.
++udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2596: trailing whitespace.
++udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2597: trailing whitespace.
++udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2598: trailing whitespace.
++udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2599: trailing whitespace.
++udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2600: trailing whitespace.
++udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2601: trailing whitespace.
++udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2602: trailing whitespace.
++tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2603: trailing whitespace.
++tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=24654,fd=5),("gunicorn",pid=24653,fd=5),("gunicorn",pid=24650,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+docs/command-outputs.log:2604: trailing whitespace.
++tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+docs/command-outputs.log:2606: trailing whitespace.
++tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+docs/command-outputs.log:2607: trailing whitespace.
++tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2608: trailing whitespace.
++tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2609: trailing whitespace.
++tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+docs/command-outputs.log:2618: trailing whitespace.
++22/tcp                     ALLOW IN    Anywhere                  
+docs/command-outputs.log:2619: trailing whitespace.
++80/tcp                     ALLOW IN    Anywhere                  
+docs/command-outputs.log:2620: trailing whitespace.
++443/tcp                    ALLOW IN    Anywhere                  
+docs/command-outputs.log:2621: trailing whitespace.
++22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2622: trailing whitespace.
++80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2623: trailing whitespace.
++443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2628: trailing whitespace.
++Pseudo-terminal will not be allocated because stdin is not a terminal.
+docs/command-outputs.log:2629: trailing whitespace.
++rudra@127.0.0.1: Permission denied (publickey).
+docs/command-outputs.log:2647: trailing whitespace.
++Netid State  Recv-Q Send-Q  Local Address:Port  Peer Address:PortProcess                                                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2648: trailing whitespace.
++udp   UNCONN 0      0          127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=16))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2649: trailing whitespace.
++udp   UNCONN 0      0       127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2650: trailing whitespace.
++udp   UNCONN 0      0      10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2651: trailing whitespace.
++udp   UNCONN 0      0           127.0.0.1:323        0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2652: trailing whitespace.
++udp   UNCONN 0      0             0.0.0.0:5353       0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=12))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2653: trailing whitespace.
++udp   UNCONN 0      0             0.0.0.0:54865      0.0.0.0:*    users:(("avahi-daemon",pid=175,fd=14))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2654: trailing whitespace.
++udp   UNCONN 0      0               [::1]:323           [::]:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2655: trailing whitespace.
++udp   UNCONN 0      0                [::]:5353          [::]:*    users:(("avahi-daemon",pid=175,fd=13))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2656: trailing whitespace.
++udp   UNCONN 0      0                [::]:51051         [::]:*    users:(("avahi-daemon",pid=175,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                         
+docs/command-outputs.log:2657: trailing whitespace.
++tcp   LISTEN 0      4096    127.0.0.53%lo:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=15))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2658: trailing whitespace.
++tcp   LISTEN 0      2048        127.0.0.1:8000       0.0.0.0:*    users:(("gunicorn",pid=24654,fd=5),("gunicorn",pid=24653,fd=5),("gunicorn",pid=24650,fd=5))                                                                                                                                                                                                                                                                                                                                                    
+docs/command-outputs.log:2659: trailing whitespace.
++tcp   LISTEN 0      4096          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1846,fd=3),("systemd",pid=1,fd=151))                                                                                                                                                                                                                                                                                                                                                                                        
+docs/command-outputs.log:2661: trailing whitespace.
++tcp   LISTEN 0      64          127.0.0.1:5345       0.0.0.0:*    users:(("lttng-sessiond",pid=181,fd=59))                                                                                                                                                                                                                                                                                                                                                                                                       
+docs/command-outputs.log:2662: trailing whitespace.
++tcp   LISTEN 0      4096       127.0.0.54:53         0.0.0.0:*    users:(("systemd-resolve",pid=106,fd=17))                                                                                                                                                                                                                                                                                                                                                                                                      
+docs/command-outputs.log:2663: trailing whitespace.
++tcp   LISTEN 0      1000   10.255.255.254:53         0.0.0.0:*                                                                                                                                                                                                                                                                                                                                                                                                                                                   
+docs/command-outputs.log:2664: trailing whitespace.
++tcp   LISTEN 0      4096             [::]:22            [::]:*    users:(("sshd",pid=1846,fd=4),("systemd",pid=1,fd=158))                                                                                                                                                                                                                                                                                                                                                                                        
+docs/command-outputs.log:2674: trailing whitespace.
++22/tcp                     ALLOW IN    Anywhere                  
+docs/command-outputs.log:2675: trailing whitespace.
++80/tcp                     ALLOW IN    Anywhere                  
+docs/command-outputs.log:2676: trailing whitespace.
++443/tcp                    ALLOW IN    Anywhere                  
+docs/command-outputs.log:2677: trailing whitespace.
++22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2678: trailing whitespace.
++80/tcp (v6)                ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2679: trailing whitespace.
++443/tcp (v6)               ALLOW IN    Anywhere (v6)             
+docs/command-outputs.log:2688: trailing whitespace.
++HTTP/1.1 200 OK
+docs/command-outputs.log:2689: trailing whitespace.
++Server: nginx/1.24.0 (Ubuntu)
+docs/command-outputs.log:2690: trailing whitespace.
++Date: Thu, 17 Dec 2026 19:10:04 GMT
+docs/command-outputs.log:2691: trailing whitespace.
++Content-Type: application/json
+docs/command-outputs.log:2692: trailing whitespace.
++Content-Length: 55
+docs/command-outputs.log:2693: trailing whitespace.
++Connection: keep-alive
+docs/command-outputs.log:2694: trailing whitespace.
++X-Content-Type-Options: nosniff
+docs/command-outputs.log:2695: trailing whitespace.
++X-Frame-Options: DENY
+docs/command-outputs.log:2696: trailing whitespace.
++Referrer-Policy: no-referrer
+docs/command-outputs.log:2697: trailing whitespace.
++
+docs/command-outputs.log:2757: trailing whitespace.
++HTTP/1.1 200 OK
+docs/command-outputs.log:2758: trailing whitespace.
++Server: nginx/1.24.0 (Ubuntu)
+docs/command-outputs.log:2759: trailing whitespace.
++Date: Thu, 17 Dec 2026 19:18:03 GMT
+docs/command-outputs.log:2760: trailing whitespace.
++Content-Type: application/json
+docs/command-outputs.log:2761: trailing whitespace.
++Content-Length: 55
+docs/command-outputs.log:2762: trailing whitespace.
++Connection: keep-alive
+docs/command-outputs.log:2763: trailing whitespace.
++X-Content-Type-Options: nosniff
+docs/command-outputs.log:2764: trailing whitespace.
++X-Frame-Options: DENY
+docs/command-outputs.log:2765: trailing whitespace.
++Referrer-Policy: no-referrer
+docs/command-outputs.log:2766: trailing whitespace.
++
+scripts/generate-visuals.py:249: trailing whitespace.
++        wrapped = textwrap.wrap(content, width=78, break_long_words=True,
+scripts/generate-visuals.py:324: trailing whitespace.
++    command_sshd = find_last_line(security, r'^\$ sshd -T \| grep -E "passwordauthentication\|pubkeyauthentication\|permitrootlogin"$')
+scripts/generate-visuals.py:353: trailing whitespace.
++    outage_text = outage[1].split("\n===", 1)[0]
+PASS bash syntax and Python compilation; initial diff check flagged CRLF and raw-output whitespace
+
+=== Isolated Ubuntu 24.04 guest, two provisioning runs ===
+2026-12-18T05:15:29+00:00
+stde202-test
+Ubuntu 24.04.5 LTS
+examiner
+iptables v1.8.10 (nf_tables)
+/root/run1.log
+2026-12-18T05:14:37+00:00 Provisioning complete
+/root/run2.log
+2026-12-18T05:14:51+00:00 Provisioning complete
+/var/log/webapp/app.log:preservation-check
+/var/log/webapp/monitor.log:preservation-check
+644 root:root /etc/systemd/system/webapp.service
+2026-12-18T05:14:51+00:00 PASS DNS 10.0.2.15.nip.io -> 10.0.2.15
+2026-12-18T05:14:51+00:00 PASS DNS 127.0.0.1.nip.io -> 127.0.0.1
+2026-12-18T05:14:51+00:00 PASS HTTP 200 http://127.0.0.1:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-18T05:14:51+00:00 PASS HTTP 200 http://10.0.2.15:80/health response={"app":"STDE202 DevOps Web Application","status":"ok"}
+2026-12-18T05:15:05+00:00 PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp
+2026-12-18T05:15:05+00:00 PASS keyboard-interactive SSH disabled
+2026-12-18T05:15:05+00:00 Verification complete
+Client key login:
+examiner
+examiner@127.0.0.1: Permission denied (publickey).
