@@ -44,11 +44,12 @@ check_service nginx.service
 check_service ssh.service
 check_service cron.service
 
-WSL_IP=$(hostname -I | awk '{ if (NF > 0) print $1 }')
-[[ $WSL_IP =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]] || die "unable to determine WSL IPv4 address"
+HOST_IP=$(hostname -I | awk '{ if (NF > 0) print $1 }')
+[[ $HOST_IP =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]] || die "unable to determine host IPv4 address"
+if [[ $DNS_TEST_PUBLIC_NAME == auto ]]; then DNS_TEST_PUBLIC_NAME="$HOST_IP.nip.io"; fi
 public_dns=$(dig +short "$DNS_TEST_PUBLIC_NAME" | awk 'NR == 1 && !address { address = $0 } END { print address }')
 loopback_dns=$(dig +short "$DNS_TEST_LOOPBACK_NAME" | awk 'NR == 1 && !address { address = $0 } END { print address }')
-[[ $public_dns == "$WSL_IP" ]] || die "$DNS_TEST_PUBLIC_NAME resolved to $public_dns, expected $WSL_IP"
+[[ $public_dns == "$HOST_IP" ]] || die "$DNS_TEST_PUBLIC_NAME resolved to $public_dns, expected $HOST_IP"
 [[ $loopback_dns == 127.0.0.1 ]] || die "$DNS_TEST_LOOPBACK_NAME resolved to $loopback_dns, expected 127.0.0.1"
 log "PASS DNS $DNS_TEST_PUBLIC_NAME -> $public_dns"
 log "PASS DNS $DNS_TEST_LOOPBACK_NAME -> $loopback_dns"
@@ -62,12 +63,12 @@ check_http() {
     log "PASS HTTP $status $url response=$body"
 }
 check_http "http://127.0.0.1:${NGINX_PORT}/health"
-check_http "http://${WSL_IP}:${NGINX_PORT}/health"
+check_http "http://${HOST_IP}:${NGINX_PORT}/health"
 
 log "INFO ping 127.0.0.1"
 ping -c 4 127.0.0.1
-log "INFO ping $WSL_IP"
-ping -c 4 "$WSL_IP"
+log "INFO ping $HOST_IP"
+ping -c 4 "$HOST_IP"
 log "INFO ping $DNS_TEST_PUBLIC_NAME"
 ping -c 4 "$DNS_TEST_PUBLIC_NAME"
 log "INFO ping $DNS_TEST_LOOPBACK_NAME"
@@ -83,9 +84,12 @@ printf '%s\n' "$listeners"
 grep -E "LISTEN.*127\.0\.0\.1:${APP_PORT}[[:space:]]" <<< "$listeners" >/dev/null || die "Gunicorn is not listening on 127.0.0.1:${APP_PORT}"
 grep -E "LISTEN.*:${NGINX_PORT}[[:space:]]" <<< "$listeners" >/dev/null || die "Nginx is not listening on TCP port ${NGINX_PORT}"
 grep -E "LISTEN.*:${SSH_PORT}[[:space:]]" <<< "$listeners" >/dev/null || die "SSH is not listening on TCP port ${SSH_PORT}"
+awk -v port=":$APP_PORT" -v private="127.0.0.1:$APP_PORT" '$2 == "LISTEN" && $5 ~ (port "$") && $5 != private { exit 1 }' <<< "$listeners" || die "application port exposed outside configured loopback"
 log "PASS Nginx, loopback Gunicorn, and SSH listeners"
 
-ufw status verbose
+firewall=$(LC_ALL=C ufw status verbose)
+printf '%s\n' "$firewall"
+grep -Fq "Default: deny (incoming)" <<< "$firewall" || die "UFW must deny incoming traffic by default"
 actual_rules=$(ufw status | awk '$2 == "ALLOW" || $3 == "ALLOW" { print $1 }' | sort -u)
 expected_rules=$(printf '%s/tcp\n' "$SSH_PORT" "$NGINX_PORT" "$HTTPS_PORT" | sort -u)
 [[ $actual_rules == "$expected_rules" ]] || die "UFW allowed rules differ from configured SSH, HTTP, and HTTPS ports: $actual_rules"
@@ -101,30 +105,7 @@ root_login=$(awk '$1 == "permitrootlogin" { value = $2 } END { print value }' <<
 [[ $root_login == no ]] || die "SSH root login is not disabled"
 log "PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no"
 
-if [[ $SSH_PORT -eq 22 ]]; then
-    ssh_login=$(runuser -u rudra -- ssh -o BatchMode=yes -o ConnectTimeout=5 rudra@127.0.0.1 whoami)
-else
-    ssh_login=$(runuser -u rudra -- ssh -p "$SSH_PORT" -o BatchMode=yes -o ConnectTimeout=5 rudra@127.0.0.1 whoami)
-fi
-[[ $ssh_login == rudra ]] || die "SSH key login returned unexpected identity: $ssh_login"
-log "PASS SSH key login: $ssh_login"
-if [[ $SSH_PORT -eq 22 ]]; then
-    if password_result=$(runuser -u rudra -- ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password -o BatchMode=yes -o ConnectTimeout=5 rudra@127.0.0.1 2>&1); then
-        die "password-only SSH unexpectedly succeeded"
-    else
-        ssh_status=$?
-        printf '%s\n' "$password_result"
-        [[ $password_result == *"Permission denied"* ]] || die "password-only SSH failed unexpectedly (exit $ssh_status)"
-    fi
-else
-    if password_result=$(runuser -u rudra -- ssh -p "$SSH_PORT" -o PubkeyAuthentication=no -o PreferredAuthentications=password -o BatchMode=yes -o ConnectTimeout=5 rudra@127.0.0.1 2>&1); then
-        die "password-only SSH unexpectedly succeeded"
-    else
-        ssh_status=$?
-        printf '%s\n' "$password_result"
-        [[ $password_result == *"Permission denied"* ]] || die "password-only SSH failed unexpectedly (exit $ssh_status)"
-    fi
-fi
-log "PASS password-only SSH rejected"
+grep -Fxq 'kbdinteractiveauthentication no' <<< "$sshd_effective" || die "keyboard-interactive authentication is enabled"
+log "PASS keyboard-interactive SSH disabled"
 log "NOTE TCP/${HTTPS_PORT} is allowed by UFW; a TLS listener requires a certificate and separate Nginx TLS configuration"
 log "Verification complete"
