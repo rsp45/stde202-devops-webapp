@@ -117,17 +117,18 @@ Verification checks:
 
 ## Build the report
 
-Install Pandoc, WeasyPrint, Poppler utilities, and Python Matplotlib. Regenerate
-the architecture, metrics, and terminal-evidence visuals, then export:
+Install the dependencies and export the report:
 
 ```bash
-python3 scripts/generate-visuals.py
+sudo apt-get install python3-reportlab python3-docx python3-pil fonts-lato fonts-dejavu-core poppler-utils
 bash scripts/export-report.sh
 ```
 
-The export writes `docs/STDE202_DevOps_Report.pdf` and
-`docs/STDE202_DevOps_Report.docx`, embeds the report visuals, and checks that
-the PDF has six pages.
+The export regenerates the six-page PDF, editable Word report and matching
+Markdown from `scripts/build-report.py` using the genuine terminal captures
+in `docs/assets/terminal/`. To regenerate the separate architecture and
+metrics charts, install Matplotlib and run `python3 scripts/generate-visuals.py`.
+
 
 <img src="https://capsule-render.vercel.app/api?type=rect&amp;color=gradient&amp;customColorList=12,20,25&amp;height=2" width="100%" />
 
@@ -170,7 +171,8 @@ stde202-devops/
 - [Architecture](docs/architecture.md)
 - [Troubleshooting exercise](docs/troubleshooting.md)
 - [Merge conflict exercise](docs/merge-conflict.md)
-- [End-term report source](docs/report.md)
+- [End-term report](docs/report.md)
+- [Report generator](scripts/build-report.py)
 - [Captured command outputs](docs/command-outputs.log)
 
 ## Releases

@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import re
-import textwrap
 from pathlib import Path
 
 import matplotlib
@@ -234,171 +233,17 @@ def draw_metrics(usage: dict[str, int], thresholds: dict[str, int],
     plt.close(fig)
 
 
-def find_last_line(text: str, pattern: str) -> str:
-    matches = re.findall(pattern, text, flags=re.MULTILINE)
-    if not matches:
-        fail(f"required terminal evidence not found: {pattern}")
-    value = matches[-1]
-    return value if isinstance(value, str) else value[0]
-
-
-def draw_terminal_card(filename: str, title: str, subtitle: str,
-                       lines: list[tuple[str, str]]) -> None:
-    display_lines: list[tuple[str, str]] = []
-    for content, color in lines:
-        wrapped = textwrap.wrap(content, width=78, break_long_words=True,
-                                break_on_hyphens=False) or [""]
-        display_lines.extend((line, color) for line in wrapped)
-    fig_height = max(3.25, 0.22 * len(display_lines) + 0.95)
-    fig, ax = plt.subplots(figsize=(7.6, fig_height))
-    fig.patch.set_facecolor(NAVY)
-    ax.set_facecolor(NAVY)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1)
-    ax.axis("off")
-    card = FancyBboxPatch(
-        (0.0, 0.0), 1.0, 1.0,
-        boxstyle="round,pad=0.008,rounding_size=0.025",
-        facecolor=NAVY, edgecolor=NAVY, linewidth=0,
-        transform=ax.transAxes,
-    )
-    ax.add_patch(card)
-    for x, color in zip((0.045, 0.067, 0.089), (RED, AMBER, GREEN)):
-        ax.add_patch(plt.Circle((x, 0.925), 0.0065, color=color,
-                                transform=ax.transAxes, clip_on=False))
-    ax.text(0.125, 0.925, title, transform=ax.transAxes, va="center",
-            color=WHITE, fontsize=9, fontweight="bold", family="DejaVu Sans")
-    ax.text(0.955, 0.925, subtitle, transform=ax.transAxes, va="center", ha="right",
-            color="#94A3B8", fontsize=7.2, family="DejaVu Sans")
-
-    left = 0.045
-    top = 0.865
-    line_step = 0.78 / max(len(display_lines), 1)
-    for index, (content, color) in enumerate(display_lines):
-        y = top - index * line_step
-        ax.text(left, y, content, transform=ax.transAxes, va="top",
-                color=color, fontsize=8.8, family="DejaVu Sans Mono",
-                linespacing=1.1)
-    fig.savefig(ASSETS / filename, dpi=280, bbox_inches="tight", pad_inches=0,
-                facecolor=NAVY)
-    plt.close(fig)
-
-
-def make_terminal_cards(transcript: str) -> None:
-    section = transcript.rsplit("=== SCREENSHOT SOURCE: SECURITY AND HTTP V2 ===", 1)
-    if len(section) != 2:
-        fail("security screenshot source block is missing")
-    security = section[1]
-    status = find_last_line(security, r"^Status: active$")
-    default = find_last_line(security, r"^Default: deny \(incoming\), allow \(outgoing\), disabled \(routed\)$")
-    firewall = []
-    for port in (22, 80, 443):
-        firewall.append(find_last_line(security, rf"^\s*{port}/tcp\s+ALLOW IN\s+Anywhere\s*$" ).strip())
-    ssh_lines = [
-        find_last_line(security, r"^permitrootlogin no$"),
-        find_last_line(security, r"^pubkeyauthentication yes$"),
-        find_last_line(security, r"^passwordauthentication no$"),
-    ]
-
-    socket_lines = []
-    for line in security.splitlines():
-        if line.startswith("tcp ") and ("127.0.0.1:8000" in line or "0.0.0.0:80" in line):
-            parts = line.split()
-            socket_lines.append(" ".join(parts[:6]))
-    if not socket_lines:
-        fail("captured ss output does not show Gunicorn and Nginx listeners")
-
-    health_code = find_last_line(security, r"^HTTP/1\.1 200 OK$")
-    health_content = find_last_line(security, r"^Content-Type: application/json$")
-    health_json = find_last_line(security, r'^\{"app":"STDE202 DevOps Web Application","status":"ok"\}$')
-    process_names = [find_last_line(security, r"^gunicorn$"),
-                     find_last_line(security, r"^nginx$")]
-    checks = [
-        find_last_line(security, r"^\d{4}-\d\d-\d\dT\S+ PASS systemd webapp\.service active$"),
-        find_last_line(security, r"^\d{4}-\d\d-\d\dT\S+ PASS UFW allows only 22/tcp, 80/tcp, and 443/tcp$"),
-        find_last_line(security, r"^\d{4}-\d\d-\d\dT\S+ PASS sshd syntax valid; passwordauthentication=no pubkeyauthentication=yes permitrootlogin=no$"),
-        find_last_line(security, r"^\d{4}-\d\d-\d\dT\S+ PASS SSH key login: rudra$"),
-        find_last_line(security, r"^\d{4}-\d\d-\d\dT\S+ Verification complete$"),
-    ]
-    command_ufw = find_last_line(security, r"^\$ ufw status verbose$")
-    command_sshd = find_last_line(security, r'^\$ sshd -T \| grep -E "passwordauthentication\|pubkeyauthentication\|permitrootlogin"$')
-    command_ss = find_last_line(security, r"^\$ ss -tulpn$")
-    command_curl = find_last_line(security, r"^\$ curl -i --silent --show-error http://172\.25\.156\.42/health$")
-    command_verify = find_last_line(security, r"^\$ \.\/scripts\/verify\.sh$")
-    lines: list[tuple[str, str]] = [
-        (command_ufw, "#67E8F9"),
-        (status, "#E2E8F0"),
-        (default, "#E2E8F0"),
-        *[(rule, "#34D399") for rule in firewall],
-        (command_sshd, "#67E8F9"),
-        *[(line, "#E2E8F0") for line in ssh_lines],
-        (command_ss, "#67E8F9"),
-        (socket_lines[0], "#E2E8F0"),
-        (process_names[0], "#E2E8F0"),
-        (socket_lines[1], "#E2E8F0"),
-        (process_names[1], "#E2E8F0"),
-        (command_curl, "#67E8F9"),
-        (health_code, "#34D399"),
-        (health_content, "#E2E8F0"),
-        (health_json, "#34D399"),
-        (command_verify, "#67E8F9"),
-        *[(line, "#34D399") for line in checks],
-    ]
-    draw_terminal_card("term-verify.png", "LIVE SECURITY / NETWORK VERIFY",
-                       "Ubuntu 24.04.5 LTS | captured 2026-12-17", lines)
-
-    outage = transcript.rsplit("=== SCREENSHOT SOURCE: CONTROLLED 502 AND RECOVERY V2 ===", 1)
-    if len(outage) != 2:
-        fail("controlled outage screenshot source block is missing")
-    outage_text = outage[1].split("\n===", 1)[0]
-    inactive = find_last_line(outage_text, r"^\s*Active: inactive \(dead\).*$").strip()
-    warning = find_last_line(outage_text, r"^\d{4}-\d\d-\d\dT\S+ WARN health check failed:.*$")
-    monitor_info = find_last_line(outage_text, r"^\d{4}-\d\d-\d\dT\S+ INFO cpu=.*$")
-    monitor_exit = find_last_line(outage_text, r"^Monitor exited non-zero as expected for failed health check$")
-    bad_status = find_last_line(outage_text, r"^HTTP/1\.1 502 Bad Gateway$")
-    good_status = find_last_line(outage_text, r"^HTTP/1\.1 200 OK$")
-    good_json = find_last_line(outage_text, r'^\{"app":"STDE202 DevOps Web Application","status":"ok"\}$')
-    stop_command = find_last_line(outage_text, r"^\$ systemctl stop webapp\.service$")
-    bad_curl_command = find_last_line(outage_text, r"^\$ curl -i --silent --show-error http://127\.0\.0\.1/health$")
-    status_command = find_last_line(outage_text, r"^\$ systemctl status webapp\.service --no-pager$")
-    monitor_command = find_last_line(outage_text, r"^\$ bash scripts/monitor\.sh$")
-    start_command = find_last_line(outage_text, r"^\$ systemctl start webapp\.service$")
-    active_command = find_last_line(outage_text, r"^\$ systemctl is-active webapp\.service$")
-    good_curl_command = find_last_line(outage_text, r"^\$ curl -i --silent --show-error http://127\.0\.0\.1/health$")
-    recovery = [
-        (stop_command, "#67E8F9"),
-        (bad_curl_command, "#67E8F9"),
-        (bad_status, "#F87171"),
-        (status_command, "#67E8F9"),
-        (inactive, "#F87171"),
-        (monitor_command, "#67E8F9"),
-        (monitor_info, "#CBD5E1"),
-        (warning, "#FBBF24"),
-        (monitor_exit, "#FBBF24"),
-        (start_command, "#67E8F9"),
-        (active_command, "#67E8F9"),
-        ("active", "#34D399"),
-        (good_curl_command, "#67E8F9"),
-        (good_status, "#34D399"),
-        (good_json, "#34D399"),
-    ]
-    draw_terminal_card("term-troubleshoot.png", "CONTROLLED OUTAGE AND RECOVERY",
-                       "Nginx 502 -> monitor warning -> HTTP 200", recovery)
-
-
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
-    transcript, usage, thresholds, latency = read_inputs()
+    _, usage, thresholds, latency = read_inputs()
     draw_architecture()
     draw_metrics(usage, thresholds, latency)
-    make_terminal_cards(transcript)
-    for name in ("architecture.png", "architecture.svg", "metrics-chart.png",
-                 "term-verify.png", "term-troubleshoot.png"):
+    for name in ("architecture.png", "architecture.svg", "metrics-chart.png"):
         path = ASSETS / name
         if not path.is_file() or path.stat().st_size == 0:
             fail(f"asset generation failed: {path}")
         print(f"PASS {path.relative_to(ROOT)} ({path.stat().st_size} bytes)")
-    print("PASS visuals use captured monitor, ping, firewall, SSH, HTTP, and outage data")
+    print("PASS visuals use captured monitor and ping data")
 
 
 if __name__ == "__main__":

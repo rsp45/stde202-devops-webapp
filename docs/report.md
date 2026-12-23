@@ -1,116 +1,85 @@
-# Deploying a Flask app on Ubuntu
+# DevOps 1 End-Term Project Report
 
-**DevOps 1 · STDE202 · End-term examination · December 2026**
+Rudra Patel   |   Registration no. 2024SEPVUGP0037
 
-Rudra Patel · 2024SEPVUGP0037
+### Architecture
 
-Vijaybhoomi School of Science and Technology
+An inbound request to the WSL address follows the upper row. DNS supplies the address before the client opens its TCP connection.
 
-[GitHub repository](https://github.com/rsp45/stde202-devops-webapp) · [Original v1.0](https://github.com/rsp45/stde202-devops-webapp/tree/v1.0) · [Illustrated submission](https://github.com/rsp45/stde202-devops-webapp/tree/v1.1)
+![HTTP request path and runtime operations](assets/terminal/request-path.png)
 
-### What the app does
+Nginx passes the client address in forwarding headers. Gunicorn serves Flask under systemd. The terminal checks below use loopback to test the proxy and backend separately.
 
-Opening the home page shows the app name, environment, version and a short message. Opening `/health` checks whether a request can reach Flask through Nginx. The deployment runs on Ubuntu 24.04 under WSL2.
+![Figure 1. Windows Terminal on the lab host. DNS returned loopback for the test name, the local ping succeeded, and the proxied request returned HTTP 200.](assets/terminal/network.png)
 
-![The home page opened in Chrome through Nginx](app-screenshot.png)
+Figure 1. Windows Terminal on the lab host. DNS returned loopback for the test name, the local ping succeeded, and the proxied request returned HTTP 200.
 
-**Figure 1.** The browser shows the actual response from `http://127.0.0.1/`. The message reads “Application is running”.
+## Server preparation and deployment
 
-### What runs on the server
+Ubuntu supplies Git, Python, OpenSSH and Nginx. The application runs from a Python virtual environment under /opt/webapp. systemd starts Gunicorn as the dedicated webapp user and restarts the service after a failure.
 
-| Part | Job |
-|---|---|
-| Nginx | Receives web requests and forwards them to the app. |
-| Gunicorn and Flask | Run the Python application and return JSON. |
-| systemd | Starts the app as the dedicated user `webapp`. |
-| cron | Runs a health and resource check every five minutes. |
+![Figure 2. Installed package versions, systemd settings, ownership and listening sockets. Nginx accepts TCP port 80. Gunicorn listens only on 127.0.0.1:8000.](assets/terminal/deploy.png)
 
-The environment file supplies the port, worker count and log paths. A separate configuration file supplies the app name and version. An administrator can change these settings without editing the Python code.
+Figure 2. Installed package versions, systemd settings, ownership and listening sockets. Nginx accepts TCP port 80. Gunicorn listens only on 127.0.0.1:8000.
 
-## How a request reaches the app
+### Configuration and write access
 
-![Architecture diagram showing the request path and monitoring](assets/architecture.png)
+The checkout separates app/, configs/, scripts/ and docs/. In the deployment, /etc/webapp/.env supplies environment variables, including the bind address and port. The Flask factory reads application settings from app.conf. Root owns the environment file, and mode 0640 allows the service group to read it. The webapp account owns /var/log/webapp so it can write logs.
 
-**Figure 2.** Nginx is the public web entry point. The app listens on a private address inside the server.
+## SSH and firewall policy
 
-1. **DNS finds the address.** In the recorded run, the client looked up `172.25.156.42.nip.io` and received the IPv4 address `172.25.156.42`.
-2. **The network delivers the packet.** For a request arriving on the VM network, virtual Ethernet carries the frame (link layer). IP routes the packet to the server (network layer).
-3. **TCP connects to port 80.** The firewall permits this connection. TCP establishes the connection and delivers the bytes in order (transport layer).
-4. **HTTP asks for a page.** The client sends `GET /health`. Nginx forwards the request over a second connection to Gunicorn at `127.0.0.1:8000`. Flask returns JSON, and Nginx sends it to the client (application layer).
+The administrator connects with an SSH key. Effective daemon settings disable root and password login. The final command opens a new SSH connection in batch mode and prints the remote account name.
 
-The screenshot on page one uses a numeric loopback address. That local request skips DNS and the network interface. It still passes through Nginx.
+![Figure 3. UFW rules, effective sshd settings and a successful local SSH session as rudra.](assets/terminal/access.png)
 
-```text
-$ dig +short 127.0.0.1.nip.io
-127.0.0.1
-$ curl -i http://127.0.0.1/health
-HTTP/1.1 200 OK
-...
-{"app":"STDE202 DevOps Web Application","status":"ok"}
-```
+Figure 3. UFW rules, effective sshd settings and a successful local SSH session as rudra.
 
-## How the server is protected
+### Interpreting the network boundary
 
-The firewall denies incoming traffic by default. It allows TCP ports 22 for SSH, 80 for HTTP and 443 for HTTPS. This project serves HTTP. Serving HTTPS would also require a certificate and a TLS listener.
+UFW denies incoming traffic by default and explicitly allows SSH (22), HTTP (80) and HTTPS (443). The Nginx site serves HTTP on port 80. Allowing TCP port 443 in the firewall does not configure TLS.
 
-![Recorded firewall, SSH, listener and HTTP checks](assets/term-verify.png)
+The final SSH command returned rudra. It exercised the lab administrator’s key against the SSH daemon inside WSL.
 
-**Figure 3.** The saved checks show which ports were allowed and where the app was listening.
+## Diagnosing a failed request
 
-SSH accepts public keys. Password login, keyboard-interactive login and root login are disabled. The app user has a non-login shell. Root owns the systemd unit. The app can read its settings and write its logs.
+In the recorded 17 December exercise, stopping webapp.service left Nginx running. The proxy returned 502 and the monitor recorded the same failure. The request reached the proxy, narrowing the investigation to the upstream service.
 
-```text
-$ stat -c '%a %U:%G %n' /etc/systemd/system/webapp.service
-644 root:root /etc/systemd/system/webapp.service
-```
+![Figure 4. The first two commands display the archived outage. The service and curl commands show the current deployment.](assets/terminal/fault.png)
 
-The live checks also found mode 0640 and owner `root:webapp` on both configuration files. The service account can read them. Only root can edit them.
+Figure 4. The first two commands display the archived outage. The service and curl commands show the current deployment.
 
-## Monitoring and recovery
+### Recovery and follow-up
 
-![Resource use and network timing from the recorded run](assets/metrics-chart.png)
+Starting webapp.service restored the upstream. An immediate probe still saw 502 while the workers started. A bounded retry then reached Flask. The fresh checks show both services active and the proxied health route returning 200.
 
-**Figure 4.** At 19:09 UTC on December 17, CPU was at 0%, RAM at 8% and the root disk at 1%. The warning levels were 80%, 85% and 85%. Each sample also records the time and the result of a request to `/health`.
+A request to /no-such-route returned 404 on the same host. Comparing it with /health distinguishes an unknown application path from an unavailable backend.
 
-### What happened when the app stopped
+## Monitoring and repeatable setup
 
-| Step | What happened |
-|---|---|
-| Create the fault | Gunicorn was stopped while Nginx kept running. |
-| Observe | Nginx returned 502 Bad Gateway. The monitor logged a warning. |
-| Diagnose | The request reached Nginx. The app service was inactive, so the proxy had no upstream process to answer. |
-| Recover | The app service was started. A bounded retry allowed time for the workers to become ready. |
-| Confirm | The service was active and the same request returned 200 OK. |
+Cron runs the monitor every five minutes as webapp. The script samples CPU counters in /proc/stat, estimates memory use from MemAvailable and reads root filesystem usage with df. It logs timestamps and threshold warnings in /var/log/webapp/monitor.log. A failed HTTP probe returns a nonzero exit status.
 
-![Terminal evidence of the controlled outage and recovery](assets/term-troubleshoot.png)
+![Figure 5. A fresh monitor run under the scheduled account, followed by archived entries from the two-run provisioning test.](assets/terminal/monitor.png)
 
-## Reproducing and reviewing the project
+Figure 5. A fresh monitor run under the scheduled account, followed by archived entries from the two-run provisioning test.
 
-On Ubuntu 24.04 with systemd, first sign in using the administrator's SSH key. Keep that session open. In the cloned repository run:
+### Reproducing the deployment
 
-```bash
-sudo bash scripts/setup.sh
-sudo bash scripts/verify.sh
-```
+On a fresh Ubuntu guest, enroll the administrator SSH public key, then run sudo bash scripts/setup.sh from the project checkout. It installs dependencies, prepares accounts and directories, deploys the unit and proxy, applies access rules and installs the cron schedule. Run sudo bash scripts/verify.sh to check services, network access and endpoints.
 
-Setup installs the packages, app, proxy, firewall rules and five-minute cron job. Verification checks the running services, sockets, firewall policy, SSH settings, HTTP response, DNS and ping. From the administrator's computer, open a second key-based SSH session to check access before closing the first one.
+The 18 December transcript records two completed provisioning runs on an isolated guest. Markers in both logs survived the rerun.
 
-### What changed after the audit
+## Repository and releases
 
-The installer now uses the enrolled administrator, installs the ping tool, and uses the host's firewall backend. New installs derive their test DNS name from the current IPv4 address. Reruns preserve app and monitor logs. Provisioning output goes into a separate root-owned directory.
+The captured revision contains 13 commits covering deployment, firewall rules, network verification, monitoring and reporting. Tag v1.0 identifies commit 2cea225. The later v1.1 tag identifies c53d1ef.
 
-### Clean-machine test
+![Figure 6. The local checkout shows 13 commits, both tagged revisions, the ignore checks and a clean working tree.](assets/terminal/release.png)
 
-On December 18, setup completed twice on a fresh Ubuntu 24.04.5 VM using the account `examiner` and the nftables backend. Test entries survived in both logs. The new address `10.0.2.15` resolved correctly and returned HTTP 200. From a separate client, SSH key login succeeded and password-only login was rejected.
+Figure 6. The local checkout shows 13 commits, both tagged revisions, the ignore checks and a clean working tree.
 
-### Git evidence
+The repository includes the setup instructions, scripts and configuration templates. Git ignores the live .env file, ordinary logs and private key patterns.
 
-The original audit counted **11 first-parent commits** on main at `c2a7cfb`. The original annotated tag `v1.0` points to `2cea225`. The **v1.1** submission contains 13 first-parent commits, including the two fixes below.
+[Project repository on GitHub](https://github.com/rsp45/stde202-devops-webapp)
 
-| Pull request | Change |
-|---|---|
-| [#1](https://github.com/rsp45/stde202-devops-webapp/pull/1) and [#2](https://github.com/rsp45/stde202-devops-webapp/pull/2) | Deployment evidence, conflict write-up and report formatting. |
-| [#3](https://github.com/rsp45/stde202-devops-webapp/pull/3) | Corrected unit ownership and preserved log history. |
-| [#4](https://github.com/rsp45/stde202-devops-webapp/pull/4) | Updated portable setup, verification and the illustrated report. |
+### Conclusion
 
-Two branches edited the same README heading. The resolution kept the project heading and documentation links. The two-parent commit `ff9b3a9` and the conflict transcript document that exercise.
+The final request through Nginx returned HTTP 200, and the monitor recorded a healthy response under the webapp account. The outage exercise explained the value of probing /health. Nginx continued to answer after Gunicorn stopped, but /health returned 502 until the workers were ready again.
