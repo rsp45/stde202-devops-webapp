@@ -70,11 +70,11 @@ The 18 December transcript records two completed provisioning runs on an isolate
 
 ## Repository and releases
 
-The captured revision contains 13 commits covering deployment, firewall rules, network verification, monitoring and reporting. Tag v1.0 identifies commit 2cea225. The later v1.1 tag identifies c53d1ef.
+Immediately before the final evidence update, the captured revision contains 17 commits covering deployment, firewall rules, network verification, monitoring and reporting. Tag v1.0 identifies commit 2cea225. The later v1.1 tag identifies c53d1ef.
 
-![Figure 6. The local checkout shows 13 commits, both tagged revisions, the ignore checks and a clean working tree.](assets/terminal/release.png)
+![Figure 6. The local checkout shows 17 commits, both tagged revisions, the ignore checks and a clean working tree before this evidence is committed.](assets/terminal/release.png)
 
-Figure 6. The local checkout shows 13 commits, both tagged revisions, the ignore checks and a clean working tree.
+Figure 6. The local checkout shows 17 commits, both tagged revisions, the ignore checks and a clean working tree before this evidence is committed.
 
 The repository includes the setup instructions, scripts and configuration templates. Git ignores the live .env file, ordinary logs and private key patterns.
 
